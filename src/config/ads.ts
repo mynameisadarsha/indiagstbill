@@ -11,7 +11,9 @@ export interface SponsorCreative {
 }
 
 export const ADSENSE_CONFIG = {
-  clientId: (import.meta.env.VITE_ADSENSE_CLIENT_ID as string | undefined)?.trim() || '',
+  clientId:
+    (import.meta.env.VITE_ADSENSE_CLIENT_ID as string | undefined)?.trim() ||
+    'ca-pub-7692827130298391',
   slots: {
     'top-leaderboard': (import.meta.env.VITE_ADSENSE_SLOT_TOP as string | undefined)?.trim() || '',
     'inline-banner': (import.meta.env.VITE_ADSENSE_SLOT_INLINE as string | undefined)?.trim() || '',

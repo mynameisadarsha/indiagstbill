@@ -18,7 +18,9 @@ let adsenseScriptInjected = false;
 
 function ensureAdsenseScript(clientId: string) {
   if (adsenseScriptInjected || typeof document === 'undefined' || !clientId) return;
-  const existing = document.querySelector('script[data-billmint-adsense="true"]');
+  const existing = document.querySelector(
+    'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
+  );
   if (existing) {
     adsenseScriptInjected = true;
     return;
