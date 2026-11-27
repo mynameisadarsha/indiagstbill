@@ -1,0 +1,6 @@
+{
+  "name": "BillMint",
+  "description": "Free GST bill, normal bill, and quotation creator with instant A4 PDF download.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

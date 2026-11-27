@@ -1,0 +1,379 @@
+import { Eye, PenLine } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AdSlot } from './components/AdSlot';
+import { AdvertiseModal } from './components/AdvertiseModal';
+import { BusinessProfileView } from './components/BusinessProfileView';
+import { DocumentEditor } from './components/DocumentEditor';
+import { DownloadSuccessModal } from './components/DownloadSuccessModal';
+import { GstCalculatorView } from './components/GstCalculatorView';
+import { LivePreview } from './components/LivePreview';
+import { SavedDocumentsView } from './components/SavedDocumentsView';
+import { TopNav, WorkspaceView } from './components/TopNav';
+import {
+  AdPlacementId,
+  SponsorCreative,
+  loadSponsorCreatives,
+  saveSponsorCreatives,
+} from './config/ads';
+import {
+  addDaysIso,
+  createBlankDocument,
+  createSampleDocument,
+  todayIso,
+} from './data/indianStates';
+import {
+  BillingDocument,
+  BusinessProfile,
+  ClientDetails,
+  DocumentType,
+  TemplateStyle,
+} from './types/billing';
+import { generateDocumentPdf } from './utils/pdfGenerator';
+import {
+  deleteClientFromDirectory,
+  deleteDocumentFromHistory,
+  loadActiveDraft,
+  loadBusinessProfile,
+  loadSavedClients,
+  loadSavedDocuments,
+  saveActiveDraft,
+  saveBusinessProfile,
+  saveClientToDirectory,
+  saveDocumentToHistory,
+} from './utils/storage';
+
+export default function App() {
+  const [activeView, setActiveView] = useState<WorkspaceView>('editor');
+  const [mobilePane, setMobilePane] = useState<'edit' | 'preview'>('edit');
+
+  const [businessProfile, setBusinessProfile] = useState<BusinessProfile>(() =>
+    loadBusinessProfile()
+  );
+  const [savedClients, setSavedClients] = useState<ClientDetails[]>(() => loadSavedClients());
+  const [savedDocs, setSavedDocs] = useState<BillingDocument[]>(() => loadSavedDocuments());
+  const [activeDoc, setActiveDoc] = useState<BillingDocument>(() => {
+    const draft = loadActiveDraft();
+    if (draft) return draft;
+    return createSampleDocument('gst');
+  });
+
+  const [sponsorCreatives, setSponsorCreatives] = useState<
+    Record<AdPlacementId, SponsorCreative>
+  >(() => loadSponsorCreatives());
+  const [advertiseModal, setAdvertiseModal] = useState<{
+    open: boolean;
+    placement: AdPlacementId;
+  }>({ open: false, placement: 'top-leaderboard' });
+  const [downloadModalDocNo, setDownloadModalDocNo] = useState<string | null>(null);
+
+  useEffect(() => {
+    saveActiveDraft(activeDoc);
+  }, [activeDoc]);
+
+  const handleSaveCreatives = (next: Record<AdPlacementId, SponsorCreative>) => {
+    setSponsorCreatives(next);
+    saveSponsorCreatives(next);
+  };
+
+  const openAdvertiseModal = (placement: AdPlacementId = 'top-leaderboard') => {
+    setAdvertiseModal({ open: true, placement });
+  };
+
+  const handleSwitchType = (nextType: DocumentType) => {
+    if (nextType === activeDoc.type) return;
+    const prefix = nextType === 'gst' ? 'INV' : nextType === 'normal' ? 'BILL' : 'QTN';
+    const numSuffix =
+      activeDoc.docNumber.split('-').slice(1).join('-') || `${new Date().getFullYear()}-001`;
+    setActiveDoc({
+      ...activeDoc,
+      type: nextType,
+      currency: 'INR',
+      docNumber: `${prefix}-${numSuffix}`,
+      includeGstOnQuotation:
+        nextType === 'quotation' ? activeDoc.includeGstOnQuotation : nextType === 'gst',
+      items: activeDoc.items.map((item) => ({
+        ...item,
+        gstRate: nextType === 'normal' ? 0 : item.gstRate || 18,
+      })),
+      updatedAt: new Date().toISOString(),
+    });
+  };
+
+  const handleNewDocument = (type: DocumentType = activeDoc.type) => {
+    const hasProfile = Boolean(businessProfile.name || businessProfile.gstin);
+    const next = createBlankDocument(type, hasProfile ? businessProfile : undefined);
+    setActiveDoc(next);
+    setActiveView('editor');
+  };
+
+  const handleLoadSample = () => {
+    setActiveDoc(createSampleDocument(activeDoc.type));
+  };
+
+  const handleSaveDocument = () => {
+    const nextList = saveDocumentToHistory(activeDoc);
+    setSavedDocs(nextList);
+  };
+
+  const handleDownloadPdf = (docToExport: BillingDocument = activeDoc) => {
+    generateDocumentPdf({ ...docToExport, currency: 'INR' });
+    setDownloadModalDocNo(docToExport.docNumber || docToExport.type);
+  };
+
+  const handleSaveDefaultBusiness = (profile: BusinessProfile = activeDoc.seller) => {
+    saveBusinessProfile(profile);
+    setBusinessProfile(profile);
+  };
+
+  const handleSaveClient = (client: ClientDetails) => {
+    const nextClients = saveClientToDirectory(client);
+    setSavedClients(nextClients);
+  };
+
+  const handleDeleteClient = (id: string) => {
+    setSavedClients(deleteClientFromDirectory(id));
+  };
+
+  const handleDeleteDocument = (id: string) => {
+    setSavedDocs(deleteDocumentFromHistory(id));
+  };
+
+  const handleDuplicateDocument = (source: BillingDocument) => {
+    const prefix = source.type === 'gst' ? 'INV' : source.type === 'normal' ? 'BILL' : 'QTN';
+    const copy: BillingDocument = {
+      ...source,
+      currency: 'INR',
+      id: `doc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      docNumber: `${prefix}-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`,
+      issueDate: todayIso(),
+      dueDate: addDaysIso(source.type === 'quotation' ? 15 : 7),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    setActiveDoc(copy);
+    setActiveView('editor');
+  };
+
+  const handleConvertQuotation = (source: BillingDocument, targetType: 'gst' | 'normal') => {
+    const prefix = targetType === 'gst' ? 'INV' : 'BILL';
+    const converted: BillingDocument = {
+      ...source,
+      currency: 'INR',
+      id: `doc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      type: targetType,
+      titleOverride: '',
+      docNumber: `${prefix}-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`,
+      referenceNo: source.docNumber ? `Quote: ${source.docNumber}` : source.referenceNo,
+      subject: '',
+      issueDate: todayIso(),
+      dueDate: addDaysIso(7),
+      items: source.items.map((i) => ({
+        ...i,
+        gstRate: targetType === 'normal' ? 0 : i.gstRate || 18,
+      })),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    setActiveDoc(converted);
+    setActiveView('editor');
+  };
+
+  const handleBillClient = (client: ClientDetails) => {
+    setActiveDoc({
+      ...activeDoc,
+      buyer: { ...client },
+      updatedAt: new Date().toISOString(),
+    });
+    setActiveView('editor');
+  };
+
+  const handleCreateGstBillFromCalc = (params: {
+    baseRate: number;
+    quantity: number;
+    gstRate: number;
+    isInterState: boolean;
+  }) => {
+    const hasProfile = Boolean(businessProfile.name || businessProfile.gstin);
+    const next = createBlankDocument('gst', hasProfile ? businessProfile : undefined);
+    next.taxMode = params.isInterState ? 'interstate' : 'intrastate';
+    next.items = [
+      {
+        ...next.items[0],
+        name: 'Item / Service',
+        rate: params.baseRate,
+        quantity: params.quantity,
+        gstRate: params.gstRate,
+      },
+    ];
+    setActiveDoc(next);
+    setActiveView('editor');
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+      <TopNav
+        activeView={activeView}
+        onNavigate={setActiveView}
+        onDownloadPdf={() => handleDownloadPdf(activeDoc)}
+        savedCount={savedDocs.length}
+      />
+
+      {/* Top Leaderboard Ad / Sponsor Banner */}
+      <div className="no-print max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
+        <AdSlot
+          placementId="top-leaderboard"
+          creative={sponsorCreatives['top-leaderboard']}
+          onOpenAdvertiseModal={openAdvertiseModal}
+        />
+      </div>
+
+      {activeView === 'editor' && (
+        <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+          {/* Mobile Editor / Preview Toggle */}
+          <div className="no-print xl:hidden flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
+            <button
+              type="button"
+              onClick={() => setMobilePane('edit')}
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                mobilePane === 'edit' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+              }`}
+            >
+              <PenLine className="w-3.5 h-3.5" />
+              <span>Edit Details</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobilePane('preview')}
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                mobilePane === 'preview' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+              }`}
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span>A4 Preview</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <div
+              className={`no-print xl:col-span-6 ${
+                mobilePane === 'edit' ? 'block' : 'hidden xl:block'
+              }`}
+            >
+              <DocumentEditor
+                doc={activeDoc}
+                savedClients={savedClients}
+                onChange={setActiveDoc}
+                onSwitchType={handleSwitchType}
+                onNewDocument={() => handleNewDocument(activeDoc.type)}
+                onLoadSample={handleLoadSample}
+                onSaveDocument={handleSaveDocument}
+                onSaveDefaultBusiness={() => handleSaveDefaultBusiness(activeDoc.seller)}
+                onSaveClient={handleSaveClient}
+              />
+            </div>
+
+            <div
+              className={`xl:col-span-6 xl:sticky xl:top-20 ${
+                mobilePane === 'preview' ? 'block' : 'hidden xl:block'
+              }`}
+            >
+              <LivePreview
+                doc={activeDoc}
+                onChangeTemplate={(style: TemplateStyle) =>
+                  setActiveDoc({ ...activeDoc, templateStyle: style })
+                }
+                onDownloadPdf={() => handleDownloadPdf(activeDoc)}
+              />
+            </div>
+          </div>
+
+          {/* Inline Partner / AdSense Banner */}
+          <AdSlot
+            placementId="inline-banner"
+            creative={sponsorCreatives['inline-banner']}
+            onOpenAdvertiseModal={openAdvertiseModal}
+          />
+        </main>
+      )}
+
+      {activeView === 'calculator' && (
+        <main className="flex-1">
+          <GstCalculatorView
+            inlineCreative={sponsorCreatives['inline-banner']}
+            onOpenAdvertiseModal={openAdvertiseModal}
+            onCreateGstBillFromCalc={handleCreateGstBillFromCalc}
+          />
+        </main>
+      )}
+
+      {activeView === 'saved' && (
+        <main className="flex-1">
+          <SavedDocumentsView
+            documents={savedDocs}
+            onOpenDocument={(doc) => {
+              setActiveDoc({ ...doc, currency: 'INR' });
+              setActiveView('editor');
+            }}
+            onDownloadPdf={handleDownloadPdf}
+            onDuplicateDocument={handleDuplicateDocument}
+            onConvertQuotation={handleConvertQuotation}
+            onDeleteDocument={handleDeleteDocument}
+            onCreateNew={(type) => handleNewDocument(type)}
+          />
+        </main>
+      )}
+
+      {activeView === 'profile' && (
+        <main className="flex-1">
+          <BusinessProfileView
+            profile={businessProfile}
+            clients={savedClients}
+            onSaveProfile={handleSaveDefaultBusiness}
+            onApplyProfileToActive={(prof) =>
+              setActiveDoc({ ...activeDoc, seller: { ...prof } })
+            }
+            onSaveClient={handleSaveClient}
+            onDeleteClient={handleDeleteClient}
+            onBillClient={handleBillClient}
+          />
+        </main>
+      )}
+
+      {/* Clean Footer with Sponsor / Ad Settings */}
+      <footer className="no-print border-t border-slate-200 bg-white mt-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div>
+            India GST Bill · Free GST Invoice, Normal Bill &amp; Quotation Creator (INR ₹)
+          </div>
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={() => openAdvertiseModal('top-leaderboard')}
+              className="text-slate-600 hover:text-slate-900 font-medium underline underline-offset-4 cursor-pointer"
+            >
+              Advertise / Sponsor Settings
+            </button>
+            <span>© {new Date().getFullYear()} India GST Bill</span>
+          </div>
+        </div>
+      </footer>
+
+      <DownloadSuccessModal
+        isOpen={downloadModalDocNo !== null}
+        docNumber={downloadModalDocNo || ''}
+        creative={sponsorCreatives['post-download-rect']}
+        onSaveBill={handleSaveDocument}
+        onOpenAdvertiseModal={openAdvertiseModal}
+        onClose={() => setDownloadModalDocNo(null)}
+      />
+
+      <AdvertiseModal
+        isOpen={advertiseModal.open}
+        initialPlacement={advertiseModal.placement}
+        creatives={sponsorCreatives}
+        onSaveCreatives={handleSaveCreatives}
+        onClose={() => setAdvertiseModal((prev) => ({ ...prev, open: false }))}
+      />
+    </div>
+  );
+}
