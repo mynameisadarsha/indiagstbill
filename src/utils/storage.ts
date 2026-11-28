@@ -5,7 +5,7 @@ const KEYS = {
   DOCUMENTS: 'billmint_saved_documents_v1',
   BUSINESS_PROFILE: 'billmint_business_profile_v1',
   CLIENTS: 'billmint_saved_clients_v1',
-  ACTIVE_DOC: 'billmint_active_draft_v1',
+  ACTIVE_DOC: 'billmint_active_draft_v2',
 };
 
 function safeParse<T>(raw: string | null, fallback: T): T {

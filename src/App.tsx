@@ -54,7 +54,9 @@ export default function App() {
   const [activeDoc, setActiveDoc] = useState<BillingDocument>(() => {
     const draft = loadActiveDraft();
     if (draft) return draft;
-    return createSampleDocument('gst');
+    const profile = loadBusinessProfile();
+    const hasProfile = Boolean(profile.name || profile.gstin);
+    return createBlankDocument('gst', hasProfile ? profile : undefined);
   });
 
   const [sponsorCreatives, setSponsorCreatives] = useState<
@@ -82,13 +84,15 @@ export default function App() {
   const handleSwitchType = (nextType: DocumentType) => {
     if (nextType === activeDoc.type) return;
     const prefix = nextType === 'gst' ? 'INV' : nextType === 'normal' ? 'BILL' : 'QTN';
-    const numSuffix =
-      activeDoc.docNumber.split('-').slice(1).join('-') || `${new Date().getFullYear()}-001`;
+    const trimmedDocNo = activeDoc.docNumber.trim();
+    const nextDocNumber = trimmedDocNo
+      ? `${prefix}-${trimmedDocNo.split('-').slice(1).join('-') || trimmedDocNo}`
+      : '';
     setActiveDoc({
       ...activeDoc,
       type: nextType,
       currency: 'INR',
-      docNumber: `${prefix}-${numSuffix}`,
+      docNumber: nextDocNumber,
       includeGstOnQuotation:
         nextType === 'quotation' ? activeDoc.includeGstOnQuotation : nextType === 'gst',
       items: activeDoc.items.map((item) => ({

@@ -93,7 +93,7 @@ export const EMPTY_BUSINESS: BusinessProfile = {
   name: '',
   gstin: '',
   pan: '',
-  stateCode: '27',
+  stateCode: '',
   address: '',
   phone: '',
   email: '',
@@ -112,7 +112,7 @@ export const EMPTY_CLIENT: ClientDetails = {
   name: '',
   company: '',
   gstin: '',
-  stateCode: '27',
+  stateCode: '',
   address: '',
   phone: '',
   email: '',
@@ -120,19 +120,16 @@ export const EMPTY_CLIENT: ClientDetails = {
 
 export function createBlankDocument(type: DocumentType, seller?: BusinessProfile): BillingDocument {
   const id = `doc_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-  const prefix = type === 'gst' ? 'INV' : type === 'normal' ? 'BILL' : 'QTN';
-  const rand = Math.floor(100 + Math.random() * 900);
-  const year = new Date().getFullYear();
 
   return {
     id,
     type,
     titleOverride: '',
-    docNumber: `${prefix}-${year}-${rand}`,
-    issueDate: todayIso(),
-    dueDate: addDaysIso(type === 'quotation' ? 15 : 7),
+    docNumber: '',
+    issueDate: '',
+    dueDate: '',
     referenceNo: '',
-    subject: type === 'quotation' ? 'Project Proposal & Cost Estimate' : '',
+    subject: '',
     currency: 'INR',
     templateStyle: 'classic',
     accentColor: '#0F172A',
@@ -140,13 +137,13 @@ export function createBlankDocument(type: DocumentType, seller?: BusinessProfile
     taxMode: 'auto',
     reverseCharge: false,
     seller: seller ? { ...seller } : { ...EMPTY_BUSINESS },
-    buyer: { ...EMPTY_CLIENT, stateCode: seller?.stateCode || '27' },
+    buyer: { ...EMPTY_CLIENT, stateCode: seller?.stateCode || '' },
     items: [
       {
         id: `item_${Date.now()}`,
         name: '',
         description: '',
-        hsnSac: type === 'gst' ? '9983' : '',
+        hsnSac: '',
         quantity: 1,
         unit: 'Nos',
         rate: 0,

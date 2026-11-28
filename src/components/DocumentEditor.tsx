@@ -112,7 +112,7 @@ export function DocumentEditor({
       id: `item_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       name: '',
       description: '',
-      hsnSac: totals.isGstActive ? '9983' : '',
+      hsnSac: '',
       quantity: 1,
       unit: 'Nos',
       rate: 0,
@@ -522,6 +522,7 @@ export function DocumentEditor({
                     onChange={(e) => updateSeller({ stateCode: e.target.value })}
                     className={INPUT_CLS}
                   >
+                    <option value="">Select State</option>
                     {INDIAN_STATES.map((s) => (
                       <option key={s.code} value={s.code}>
                         {s.code} - {s.name}
@@ -681,6 +682,7 @@ export function DocumentEditor({
                     onChange={(e) => updateBuyer({ stateCode: e.target.value })}
                     className={INPUT_CLS}
                   >
+                    <option value="">Select State</option>
                     {INDIAN_STATES.map((s) => (
                       <option key={s.code} value={s.code}>
                         {s.code} - {s.name}

@@ -205,6 +205,7 @@ export function BusinessProfileView({
                 onChange={(e) => updateProfile({ stateCode: e.target.value })}
                 className={INPUT_CLS}
               >
+                <option value="">Select State</option>
                 {INDIAN_STATES.map((s) => (
                   <option key={s.code} value={s.code}>
                     {s.code} - {s.name}

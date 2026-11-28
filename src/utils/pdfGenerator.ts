@@ -259,7 +259,7 @@ export function generateDocumentPdf(billingDoc: BillingDocument): void {
     pdf.text(`Buyer GSTIN: ${billingDoc.buyer.gstin}`, margin, leftY);
     leftY += 4;
   }
-  if (totals.isGstActive) {
+  if (totals.isGstActive && billingDoc.buyer.stateCode) {
     pdf.setFont('helvetica', 'normal');
     pdf.text(`Place of Supply: ${getStateName(billingDoc.buyer.stateCode)}`, margin, leftY);
     leftY += 4;
@@ -571,74 +571,63 @@ export function generateDocumentPdf(billingDoc: BillingDocument): void {
   }
 
   // --- NOTES, TERMS & SIGNATURE ---
-  ensureSpace(34);
-  const footerLeftW = contentWidth * 0.62;
-  const sigX = margin + footerLeftW + 10;
-  const sigW = contentWidth - footerLeftW - 10;
-  let footerLeftY = y;
+  if (
+    billingDoc.notes.trim() ||
+    billingDoc.terms.trim() ||
+    billingDoc.seller.signatureDataUrl
+  ) {
+    ensureSpace(34);
+    const hasSigImage = Boolean(billingDoc.seller.signatureDataUrl);
+    const footerLeftW = hasSigImage ? contentWidth * 0.62 : contentWidth;
+    const sigX = margin + contentWidth * 0.62 + 10;
+    const sigW = contentWidth - contentWidth * 0.62 - 10;
+    let footerLeftY = y;
 
-  if (billingDoc.notes.trim()) {
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8);
-    pdf.setTextColor(100, 116, 139);
-    pdf.text('NOTES', margin, footerLeftY);
-    footerLeftY += 3.8;
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8);
-    pdf.setTextColor(51, 65, 85);
-    const nLines = pdf.splitTextToSize(billingDoc.notes.trim(), footerLeftW);
-    pdf.text(nLines, margin, footerLeftY);
-    footerLeftY += nLines.length * 3.8 + 3;
-  }
+    if (billingDoc.notes.trim()) {
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8);
+      pdf.setTextColor(100, 116, 139);
+      pdf.text('NOTES', margin, footerLeftY);
+      footerLeftY += 3.8;
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8);
+      pdf.setTextColor(51, 65, 85);
+      const nLines = pdf.splitTextToSize(billingDoc.notes.trim(), footerLeftW);
+      pdf.text(nLines, margin, footerLeftY);
+      footerLeftY += nLines.length * 3.8 + 3;
+    }
 
-  if (billingDoc.terms.trim()) {
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8);
-    pdf.setTextColor(100, 116, 139);
-    pdf.text('TERMS & CONDITIONS', margin, footerLeftY);
-    footerLeftY += 3.8;
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(7.8);
-    pdf.setTextColor(71, 85, 105);
-    const tLines = pdf.splitTextToSize(billingDoc.terms.trim(), footerLeftW);
-    pdf.text(tLines, margin, footerLeftY);
-    footerLeftY += tLines.length * 3.6;
-  }
+    if (billingDoc.terms.trim()) {
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8);
+      pdf.setTextColor(100, 116, 139);
+      pdf.text('TERMS & CONDITIONS', margin, footerLeftY);
+      footerLeftY += 3.8;
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(7.8);
+      pdf.setTextColor(71, 85, 105);
+      const tLines = pdf.splitTextToSize(billingDoc.terms.trim(), footerLeftW);
+      pdf.text(tLines, margin, footerLeftY);
+      footerLeftY += tLines.length * 3.6;
+    }
 
-  let sigY = y;
-  pdf.setFont('helvetica', 'normal');
-  pdf.setFontSize(8);
-  pdf.setTextColor(100, 116, 139);
-  pdf.text(`For ${billingDoc.seller.name || 'Authorized Business'}`, sigX + sigW, sigY, {
-    align: 'right',
-  });
-  sigY += 3;
-
-  if (billingDoc.seller.signatureDataUrl) {
-    try {
-      pdf.addImage(
-        billingDoc.seller.signatureDataUrl,
-        detectImageFormat(billingDoc.seller.signatureDataUrl),
-        sigX + sigW - 32,
-        sigY,
-        32,
-        12,
-        undefined,
-        'FAST'
-      );
-    } catch {
-      // Ignore invalid signature image
+    if (billingDoc.seller.signatureDataUrl) {
+      try {
+        pdf.addImage(
+          billingDoc.seller.signatureDataUrl,
+          detectImageFormat(billingDoc.seller.signatureDataUrl),
+          sigX + sigW - 32,
+          y,
+          32,
+          12,
+          undefined,
+          'FAST'
+        );
+      } catch {
+        // Ignore invalid signature image
+      }
     }
   }
-
-  sigY += 15;
-  pdf.setDrawColor(148, 163, 184);
-  pdf.line(sigX + 8, sigY, sigX + sigW, sigY);
-  sigY += 4;
-  pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(8.2);
-  pdf.setTextColor(30, 41, 59);
-  pdf.text('Authorized Signatory', sigX + sigW, sigY, { align: 'right' });
 
   // Page Footer across all pages
   const totalPages = pdf.getNumberOfPages();

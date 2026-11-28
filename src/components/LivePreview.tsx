@@ -227,7 +227,7 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
                       GSTIN: {doc.buyer.gstin}
                     </div>
                   )}
-                  {totals.isGstActive && (
+                  {totals.isGstActive && doc.buyer.stateCode && (
                     <div className="text-slate-600 mt-0.5">
                       Place of Supply: {getStateName(doc.buyer.stateCode)}
                     </div>
@@ -562,44 +562,40 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
             )}
 
             {/* Notes, Terms & Signature */}
-            <div className="pt-3 border-t border-slate-200 grid grid-cols-12 gap-6 text-[10.5px]">
-              <div className="col-span-7 space-y-2.5">
-                {doc.notes.trim() && (
-                  <div>
-                    <div className="text-[10px] font-semibold text-slate-400 tracking-wide">
-                      NOTES
+            {(doc.notes.trim() || doc.terms.trim() || doc.seller.signatureDataUrl) && (
+              <div className="pt-3 border-t border-slate-200 grid grid-cols-12 gap-6 text-[10.5px]">
+                <div
+                  className={`${doc.seller.signatureDataUrl ? 'col-span-7' : 'col-span-12'} space-y-2.5`}
+                >
+                  {doc.notes.trim() && (
+                    <div>
+                      <div className="text-[10px] font-semibold text-slate-400 tracking-wide">
+                        NOTES
+                      </div>
+                      <p className="text-slate-600 mt-0.5 whitespace-pre-line">{doc.notes}</p>
                     </div>
-                    <p className="text-slate-600 mt-0.5 whitespace-pre-line">{doc.notes}</p>
-                  </div>
-                )}
-                {doc.terms.trim() && (
-                  <div>
-                    <div className="text-[10px] font-semibold text-slate-400 tracking-wide">
-                      TERMS & CONDITIONS
+                  )}
+                  {doc.terms.trim() && (
+                    <div>
+                      <div className="text-[10px] font-semibold text-slate-400 tracking-wide">
+                        TERMS & CONDITIONS
+                      </div>
+                      <p className="text-slate-600 mt-0.5 whitespace-pre-line">{doc.terms}</p>
                     </div>
-                    <p className="text-slate-600 mt-0.5 whitespace-pre-line">{doc.terms}</p>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
 
-              <div className="col-span-5 flex flex-col items-end justify-end text-right">
-                <div className="text-slate-500">
-                  For {doc.seller.name || 'Authorized Business'}
-                </div>
-                {doc.seller.signatureDataUrl ? (
-                  <img
-                    src={doc.seller.signatureDataUrl}
-                    alt="Authorized signature"
-                    className="h-10 object-contain my-1.5"
-                  />
-                ) : (
-                  <div className="h-10" />
+                {doc.seller.signatureDataUrl && (
+                  <div className="col-span-5 flex flex-col items-end justify-end text-right">
+                    <img
+                      src={doc.seller.signatureDataUrl}
+                      alt="Signature"
+                      className="h-10 object-contain"
+                    />
+                  </div>
                 )}
-                <div className="w-40 border-t border-slate-300 pt-1 font-semibold text-slate-800">
-                  Authorized Signatory
-                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
