@@ -638,12 +638,7 @@ export function generateDocumentPdf(billingDoc: BillingDocument): void {
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(8.2);
   pdf.setTextColor(30, 41, 59);
-  pdf.text(
-    billingDoc.seller.signatoryName || 'Authorized Signatory',
-    sigX + sigW,
-    sigY,
-    { align: 'right' }
-  );
+  pdf.text('Authorized Signatory', sigX + sigW, sigY, { align: 'right' });
 
   // Page Footer across all pages
   const totalPages = pdf.getNumberOfPages();

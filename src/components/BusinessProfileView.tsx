@@ -285,45 +285,34 @@ export function BusinessProfileView({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
-            <div>
-              <label className={LABEL_CLS}>Authorized Signatory</label>
-              <input
-                type="text"
-                value={draftProfile.signatoryName}
-                onChange={(e) => updateProfile({ signatoryName: e.target.value })}
-                className={INPUT_CLS}
-              />
-            </div>
-            <div>
-              {draftProfile.signatureDataUrl ? (
-                <div className="inline-flex items-center gap-2 border border-slate-200 rounded px-2 py-1">
-                  <img
-                    src={draftProfile.signatureDataUrl}
-                    alt="Signature"
-                    className="h-8 object-contain"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => updateProfile({ signatureDataUrl: '' })}
-                    className="text-slate-500 hover:text-red-600 cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              ) : (
-                <label className="inline-flex items-center gap-2 h-[38px] px-3 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300 rounded-md cursor-pointer">
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Upload Signature</span>
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={(e) => handleUpload(e, 'signatureDataUrl')}
-                    className="hidden"
-                  />
-                </label>
-              )}
-            </div>
+          <div className="flex items-center gap-3">
+            {draftProfile.signatureDataUrl ? (
+              <div className="inline-flex items-center gap-2 border border-slate-200 rounded px-2 py-1">
+                <img
+                  src={draftProfile.signatureDataUrl}
+                  alt="Signature"
+                  className="h-8 object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={() => updateProfile({ signatureDataUrl: '' })}
+                  className="text-slate-500 hover:text-red-600 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              <label className="inline-flex items-center gap-2 h-[38px] px-3 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300 rounded-md cursor-pointer">
+                <Upload className="w-3.5 h-3.5" />
+                <span>Upload Signature</span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={(e) => handleUpload(e, 'signatureDataUrl')}
+                  className="hidden"
+                />
+              </label>
+            )}
           </div>
         </section>
 

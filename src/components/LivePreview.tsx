@@ -596,7 +596,7 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
                   <div className="h-10" />
                 )}
                 <div className="w-40 border-t border-slate-300 pt-1 font-semibold text-slate-800">
-                  {doc.seller.signatoryName || 'Authorized Signatory'}
+                  Authorized Signatory
                 </div>
               </div>
             </div>

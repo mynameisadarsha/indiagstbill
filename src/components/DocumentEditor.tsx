@@ -1067,52 +1067,36 @@ export function DocumentEditor({
           </div>
         </div>
 
-        {/* Signatory */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-end pt-1">
-          <div>
-            <label className={LABEL_CLS} htmlFor="signatoryName">
-              Authorized Signatory Name
+        {/* Signature */}
+        <div className="flex items-center gap-3 pt-1">
+          {doc.seller.signatureDataUrl ? (
+            <div className="relative h-10 px-2 border border-slate-200 rounded bg-white flex items-center">
+              <img
+                src={doc.seller.signatureDataUrl}
+                alt="Signature"
+                className="h-8 object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => updateSeller({ signatureDataUrl: '' })}
+                aria-label="Remove signature"
+                className="ml-2 text-slate-500 hover:text-red-600 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <label className="inline-flex items-center gap-2 h-[38px] px-3 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300 rounded-md cursor-pointer transition-colors">
+              <Upload className="w-3.5 h-3.5" />
+              <span>Upload Signature Image</span>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={(e) => handleImageUpload(e, 'signatureDataUrl')}
+                className="hidden"
+              />
             </label>
-            <input
-              id="signatoryName"
-              type="text"
-              value={doc.seller.signatoryName}
-              onChange={(e) => updateSeller({ signatoryName: e.target.value })}
-              className={INPUT_CLS}
-              placeholder="Name of proprietor / director"
-            />
-          </div>
-
-          <div className="flex items-center gap-3">
-            {doc.seller.signatureDataUrl ? (
-              <div className="relative h-10 px-2 border border-slate-200 rounded bg-white flex items-center">
-                <img
-                  src={doc.seller.signatureDataUrl}
-                  alt="Signature"
-                  className="h-8 object-contain"
-                />
-                <button
-                  type="button"
-                  onClick={() => updateSeller({ signatureDataUrl: '' })}
-                  aria-label="Remove signature"
-                  className="ml-2 text-slate-500 hover:text-red-600 cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
-              <label className="inline-flex items-center gap-2 h-[38px] px-3 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300 rounded-md cursor-pointer transition-colors">
-                <Upload className="w-3.5 h-3.5" />
-                <span>Upload Signature Image</span>
-                <input
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={(e) => handleImageUpload(e, 'signatureDataUrl')}
-                  className="hidden"
-                />
-              </label>
-            )}
-          </div>
+          )}
         </div>
       </section>
 
