@@ -1,4 +1,4 @@
-import { Printer, ZoomIn, ZoomOut } from 'lucide-react';
+import { Download, Printer, ZoomIn, ZoomOut } from 'lucide-react';
 import { useState } from 'react';
 import { BillingDocument, TemplateStyle } from '../types/billing';
 import { amountToWords, calculateDocumentTotals, formatMoney } from '../utils/calculations';
@@ -68,6 +68,14 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print</span>
+          </button>
+          <button
+            type="button"
+            onClick={onDownloadPdf}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download PDF</span>
           </button>
         </div>
       </div>
@@ -263,20 +271,12 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
                   </div>
                 )}
                 {doc.type === 'gst' && (
-                  <>
-                    <div className="flex justify-between gap-2">
-                      <span className="text-slate-500">Reverse Charge</span>
-                      <span className="font-medium text-slate-900">
-                        {doc.reverseCharge ? 'Yes' : 'No'}
-                      </span>
-                    </div>
-                    <div className="flex justify-between gap-2">
-                      <span className="text-slate-500">Tax Regime</span>
-                      <span className="font-medium text-slate-900">
-                        {totals.isInterState ? 'IGST (Inter-State)' : 'CGST + SGST'}
-                      </span>
-                    </div>
-                  </>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500">Tax Regime</span>
+                    <span className="font-medium text-slate-900">
+                      {totals.isInterState ? 'IGST (Inter-State)' : 'CGST + SGST'}
+                    </span>
+                  </div>
                 )}
               </div>
             </div>
@@ -604,14 +604,18 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
         </div>
       </div>
 
-      {/* Bottom Quick Download Action */}
-      <div className="no-print flex justify-end">
+      {/* Bottom Download PDF Action */}
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-white border border-slate-200 rounded-lg">
+        <span className="text-xs text-slate-500 font-mono-num">
+          A4 PDF · {(doc.docNumber || 'draft').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf
+        </span>
         <button
           type="button"
           onClick={onDownloadPdf}
-          className="text-xs font-medium text-slate-600 hover:text-slate-900 underline underline-offset-4 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Export A4 PDF ({doc.docNumber || 'draft'}.pdf)
+          <Download className="w-3.5 h-3.5" />
+          <span>Download PDF</span>
         </button>
       </div>
     </div>

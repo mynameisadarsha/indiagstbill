@@ -150,14 +150,14 @@ export function calculateDocumentTotals(doc: BillingDocument): DocumentTotals {
   igstTotal = round2(igstTotal);
   const taxTotal = round2(cgstTotal + sgstTotal + igstTotal);
   const taxableAfterOverallDiscount = round2(Math.max(0, taxableSubtotal - overallDiscountAmount));
-  const extraChargeAmount = round2(Number(doc.extraChargeAmount) || 0);
-  const rawTotal = round2(taxableAfterOverallDiscount + taxTotal + extraChargeAmount);
+  const extraChargeAmount = 0;
+  const rawTotal = round2(taxableAfterOverallDiscount + taxTotal);
   const roundedTotal = doc.roundOff ? Math.round(rawTotal) : rawTotal;
   const roundOffAmount = round2(roundedTotal - rawTotal);
   const grandTotal = round2(roundedTotal);
 
-  const amountPaid = doc.type === 'quotation' ? 0 : round2(Math.max(0, Number(doc.amountPaid) || 0));
-  const balanceDue = round2(Math.max(0, grandTotal - amountPaid));
+  const amountPaid = 0;
+  const balanceDue = round2(grandTotal);
 
   return {
     items: computedItems,

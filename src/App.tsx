@@ -214,7 +214,6 @@ export default function App() {
       <TopNav
         activeView={activeView}
         onNavigate={setActiveView}
-        onDownloadPdf={() => handleDownloadPdf(activeDoc)}
         savedCount={savedDocs.length}
       />
 
@@ -269,6 +268,7 @@ export default function App() {
                 onSaveDocument={handleSaveDocument}
                 onSaveDefaultBusiness={() => handleSaveDefaultBusiness(activeDoc.seller)}
                 onSaveClient={handleSaveClient}
+                onDownloadPdf={() => handleDownloadPdf(activeDoc)}
               />
             </div>
 

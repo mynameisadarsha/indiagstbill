@@ -155,13 +155,13 @@ export function createBlankDocument(type: DocumentType, seller?: BusinessProfile
         gstRate: type === 'normal' ? 0 : 18,
       },
     ],
-    extraChargeLabel: 'Shipping / Handling',
+    extraChargeLabel: '',
     extraChargeAmount: 0,
     overallDiscount: 0,
     overallDiscountType: 'flat',
     roundOff: true,
     amountPaid: 0,
-    paymentMethod: 'UPI / Bank Transfer',
+    paymentMethod: '',
     notes:
       type === 'quotation'
         ? 'Thank you for considering our proposal. Please reach out for any clarifications.'
@@ -169,7 +169,7 @@ export function createBlankDocument(type: DocumentType, seller?: BusinessProfile
     terms:
       type === 'quotation'
         ? '1. Quotation is valid until the date specified above.\n2. 50% advance upon confirmation; balance on delivery.\n3. Taxes as applicable at the time of invoicing.'
-        : '1. Goods once sold will not be taken back.\n2. Payment is due within the specified due date.\n3. Subject to local jurisdiction.',
+        : '1. Goods once sold will not be taken back.\n2. Payment is due within the specified due date.',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
@@ -190,11 +190,11 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
     website: 'www.vanguardtech.in',
     logoDataUrl: '',
     signatureDataUrl: '',
-    signatoryName: 'Rohan Deshmukh',
-    bankName: 'HDFC Bank, Andheri East',
-    accountNumber: '50200048192044',
-    ifscCode: 'HDFC0000142',
-    upiId: 'vanguardtech@hdfcbank',
+    signatoryName: '',
+    bankName: '',
+    accountNumber: '',
+    ifscCode: '',
+    upiId: '',
   };
 
   if (type === 'gst') {
@@ -262,16 +262,16 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
           gstRate: 12,
         },
       ],
-      extraChargeLabel: 'Packaging & Insured Courier',
-      extraChargeAmount: 450,
+      extraChargeLabel: '',
+      extraChargeAmount: 0,
       overallDiscount: 0,
       overallDiscountType: 'flat',
       roundOff: true,
       amountPaid: 0,
-      paymentMethod: 'NEFT / RTGS',
-      notes: 'All hardware carries a 1-year standard manufacturer warranty.',
+      paymentMethod: '',
+      notes: '',
       terms:
-        '1. Payment due within 14 days from invoice date.\n2. Interest @18% p.a. will be charged on overdue bills.\n3. Subject to Mumbai Jurisdiction.',
+        '1. Payment due within 14 days from invoice date.\n2. Interest @18% p.a. will be charged on overdue bills.',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -299,7 +299,7 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
         gstin: '',
         address: 'Shop 8, Linking Road, Bandra West, Mumbai 400050',
         email: 'hello@studiocraft.in',
-        signatoryName: 'Meera Kapoor',
+        signatoryName: '',
       },
       buyer: {
         id: 'sample_client_2',
@@ -349,13 +349,13 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
           gstRate: 0,
         },
       ],
-      extraChargeLabel: 'Local Tempo Delivery',
-      extraChargeAmount: 600,
+      extraChargeLabel: '',
+      extraChargeAmount: 0,
       overallDiscount: 0,
       overallDiscountType: 'flat',
       roundOff: true,
-      amountPaid: 15000,
-      paymentMethod: 'UPI',
+      amountPaid: 0,
+      paymentMethod: '',
       notes: 'Balance payable upon delivery inspection.',
       terms: '1. Custom-made furniture is non-refundable.\n2. Delivery slot confirmed 24 hours prior.',
       createdAt: new Date().toISOString(),
@@ -427,13 +427,13 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
         gstRate: 18,
       },
     ],
-    extraChargeLabel: 'Travel & Site Logistics',
-    extraChargeAmount: 2500,
+    extraChargeLabel: '',
+    extraChargeAmount: 0,
     overallDiscount: 0,
     overallDiscountType: 'flat',
     roundOff: true,
     amountPaid: 0,
-    paymentMethod: 'Bank Transfer',
+    paymentMethod: '',
     notes: 'Estimated completion timeline: 5 working days from purchase order confirmation.',
     terms:
       '1. Quotation valid for 21 days from issue date.\n2. 50% advance with PO, 40% on material delivery, 10% after commissioning.\n3. 2-year onsite support included.',

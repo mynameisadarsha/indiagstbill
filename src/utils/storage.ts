@@ -73,7 +73,37 @@ export function deleteClientFromDirectory(id: string): ClientDetails[] {
 export function loadActiveDraft(): BillingDocument | null {
   const draft = safeParse<BillingDocument | null>(localStorage.getItem(KEYS.ACTIVE_DOC), null);
   if (!draft) return null;
-  return { ...draft, currency: 'INR' };
+  const cleanedSeller = {
+    ...draft.seller,
+    bankName: draft.seller?.bankName === 'HDFC Bank, Andheri East' ? '' : draft.seller?.bankName || '',
+    accountNumber: draft.seller?.accountNumber === '50200048192044' ? '' : draft.seller?.accountNumber || '',
+    ifscCode: draft.seller?.ifscCode === 'HDFC0000142' ? '' : draft.seller?.ifscCode || '',
+    upiId: draft.seller?.upiId === 'vanguardtech@hdfcbank' ? '' : draft.seller?.upiId || '',
+    signatoryName:
+      draft.seller?.signatoryName === 'Rohan Deshmukh' ||
+      draft.seller?.signatoryName === 'Meera Kapoor'
+        ? ''
+        : draft.seller?.signatoryName || '',
+  };
+  const cleanedNotes =
+    draft.notes === 'All hardware carries a 1-year standard manufacturer warranty.'
+      ? ''
+      : draft.notes || '';
+  const cleanedTerms = (draft.terms || '')
+    .replace(/\n?3\. Subject to Mumbai Jurisdiction\./g, '')
+    .trim();
+
+  return {
+    ...draft,
+    currency: 'INR',
+    extraChargeLabel: '',
+    extraChargeAmount: 0,
+    amountPaid: 0,
+    paymentMethod: '',
+    seller: cleanedSeller,
+    notes: cleanedNotes,
+    terms: cleanedTerms,
+  };
 }
 
 export function saveActiveDraft(doc: BillingDocument): void {

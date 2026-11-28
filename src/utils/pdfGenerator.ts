@@ -276,7 +276,6 @@ export function generateDocumentPdf(billingDoc: BillingDocument): void {
     metaRows.push(['Reference / PO', billingDoc.referenceNo]);
   }
   if (billingDoc.type === 'gst') {
-    metaRows.push(['Reverse Charge', billingDoc.reverseCharge ? 'Yes' : 'No']);
     metaRows.push(['Tax Type', totals.isInterState ? 'IGST (Inter-State)' : 'CGST + SGST (Intra-State)']);
   }
 
