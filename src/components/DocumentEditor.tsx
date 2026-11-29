@@ -1,12 +1,10 @@
 import {
   ArrowDown,
   ArrowUp,
-  BookmarkPlus,
   Copy,
   Download,
   FilePlus2,
   Plus,
-  Save,
   Sparkles,
   Trash2,
   Upload,
@@ -23,7 +21,6 @@ import {
 } from '../data/indianStates';
 import {
   BillingDocument,
-  ClientDetails,
   DocumentType,
   LineItem,
   TaxMode,
@@ -32,14 +29,10 @@ import { calculateDocumentTotals, formatMoney } from '../utils/calculations';
 
 interface DocumentEditorProps {
   doc: BillingDocument;
-  savedClients: ClientDetails[];
   onChange: (next: BillingDocument) => void;
   onSwitchType: (type: DocumentType) => void;
   onNewDocument: () => void;
   onLoadSample: () => void;
-  onSaveDocument: () => void;
-  onSaveDefaultBusiness: () => void;
-  onSaveClient: (client: ClientDetails) => void;
   onDownloadPdf: () => void;
 }
 
@@ -50,14 +43,10 @@ const LABEL_CLS = 'block text-xs font-medium text-slate-600 mb-1';
 
 export function DocumentEditor({
   doc,
-  savedClients,
   onChange,
   onSwitchType,
   onNewDocument,
   onLoadSample,
-  onSaveDocument,
-  onSaveDefaultBusiness,
-  onSaveClient,
   onDownloadPdf,
 }: DocumentEditorProps) {
   const [feedback, setFeedback] = useState<string>('');
@@ -177,17 +166,6 @@ export function DocumentEditor({
     e.target.value = '';
   };
 
-  const handleSelectSavedClient = (clientId: string) => {
-    const found = savedClients.find((c) => c.id === clientId);
-    if (!found) return;
-    onChange({
-      ...doc,
-      buyer: { ...found },
-      updatedAt: new Date().toISOString(),
-    });
-    notify(`Loaded client: ${found.company || found.name}`);
-  };
-
   const sellerGstinValid = isValidGstin(doc.seller.gstin);
   const buyerGstinValid = isValidGstin(doc.buyer.gstin);
 
@@ -243,17 +221,6 @@ export function DocumentEditor({
           >
             <FilePlus2 className="w-3.5 h-3.5" />
             <span>New</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onSaveDocument();
-              notify('Saved to Saved Bills');
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Save className="w-3.5 h-3.5" />
-            <span>Save Bill</span>
           </button>
         </div>
       </div>
@@ -427,20 +394,10 @@ export function DocumentEditor({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Seller Column */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div className="pb-2 border-b border-slate-100">
               <h2 className="font-display text-sm font-bold text-slate-900">
                 2. From (Your Business)
               </h2>
-              <button
-                type="button"
-                onClick={() => {
-                  onSaveDefaultBusiness();
-                  notify('Saved as default business profile');
-                }}
-                className="text-xs font-medium text-slate-700 hover:text-slate-900 underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Save as Default
-              </button>
             </div>
 
             <div className="flex items-center gap-3">
@@ -579,44 +536,10 @@ export function DocumentEditor({
 
           {/* Buyer Column */}
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div className="pb-2 border-b border-slate-100">
               <h2 className="font-display text-sm font-bold text-slate-900">
                 3. {doc.type === 'quotation' ? 'Quotation For (Client)' : 'Bill To (Customer)'}
               </h2>
-              <div className="flex items-center gap-2">
-                {savedClients.length > 0 && (
-                  <select
-                    aria-label="Select saved client"
-                    value=""
-                    onChange={(e) => {
-                      if (e.target.value) handleSelectSavedClient(e.target.value);
-                    }}
-                    className="text-xs px-2 py-1 border border-slate-300 rounded bg-white text-slate-700 cursor-pointer"
-                  >
-                    <option value="">Load Saved Client...</option>
-                    {savedClients.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.company || c.name}
-                      </option>
-                    ))}
-                  </select>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!doc.buyer.name && !doc.buyer.company) {
-                      notify('Enter client name or company before saving');
-                      return;
-                    }
-                    onSaveClient(doc.buyer);
-                    notify('Client saved to directory');
-                  }}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-slate-900 underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <BookmarkPlus className="w-3.5 h-3.5" />
-                  <span>Save Client</span>
-                </button>
-              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1111,17 +1034,6 @@ export function DocumentEditor({
           </span>
         </div>
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              onSaveDocument();
-              notify('Saved to Saved Bills');
-            }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Save className="w-3.5 h-3.5" />
-            <span>Save Bill</span>
-          </button>
           <button
             type="button"
             onClick={onDownloadPdf}

@@ -1,14 +1,13 @@
-import { Building2, Calculator, FileText, FolderOpen } from 'lucide-react';
+import { Calculator, FileText, Info, Newspaper } from 'lucide-react';
 
-export type WorkspaceView = 'editor' | 'calculator' | 'saved' | 'profile';
+export type WorkspaceView = 'editor' | 'calculator' | 'news' | 'about' | 'privacy' | 'terms';
 
 interface TopNavProps {
   activeView: WorkspaceView;
   onNavigate: (view: WorkspaceView) => void;
-  savedCount: number;
 }
 
-export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
+export function TopNav({ activeView, onNavigate }: TopNavProps) {
   const navItems: Array<{
     id: WorkspaceView;
     label: string;
@@ -17,13 +16,8 @@ export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
   }> = [
     { id: 'editor', label: 'Create Document', mobileLabel: 'Bill', icon: FileText },
     { id: 'calculator', label: 'GST Calculator', mobileLabel: 'GST Calc', icon: Calculator },
-    {
-      id: 'saved',
-      label: savedCount > 0 ? `Saved Bills (${savedCount})` : 'Saved Bills',
-      mobileLabel: savedCount > 0 ? `Saved (${savedCount})` : 'Saved',
-      icon: FolderOpen,
-    },
-    { id: 'profile', label: 'Business & Clients', mobileLabel: 'Profile', icon: Building2 },
+    { id: 'news', label: 'GST News', mobileLabel: 'News', icon: Newspaper },
+    { id: 'about', label: 'About', mobileLabel: 'About', icon: Info },
   ];
 
   return (
@@ -40,7 +34,9 @@ export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
         <nav className="flex items-center gap-1 sm:gap-6 shrink-0" aria-label="Primary Navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = activeView === item.id;
+            const isActive =
+              activeView === item.id ||
+              (item.id === 'about' && (activeView === 'privacy' || activeView === 'terms'));
             return (
               <button
                 key={item.id}
