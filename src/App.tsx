@@ -72,6 +72,33 @@ export default function App() {
     saveActiveDraft(activeDoc);
   }, [activeDoc]);
 
+  useEffect(() => {
+    const viewTitles: Record<WorkspaceView, string> = {
+      editor: 'Free GST Bill Generator Online India | India GST Bill',
+      calculator: 'Free Indian GST Calculator Online (CGST, SGST, IGST) | India GST Bill',
+      saved: 'Saved GST Bills & Quotations | India GST Bill',
+      profile: 'Business GST Profile & Client Directory | India GST Bill',
+    };
+    document.title = viewTitles[activeView];
+
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = canonicalUrl;
+  }, [activeView]);
+
   const handleSaveCreatives = (next: Record<AdPlacementId, SponsorCreative>) => {
     setSponsorCreatives(next);
     saveSponsorCreatives(next);
@@ -231,7 +258,17 @@ export default function App() {
       </div>
 
       {activeView === 'editor' && (
-        <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+        <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+          {/* SEO Primary Heading */}
+          <header className="no-print border-b border-slate-200 pb-3.5">
+            <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Free GST Bill Generator Online — GST Invoice, Normal Bill &amp; Quotation PDF Maker
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Create GST tax invoices, non-GST normal bills, and quotations in INR (₹) with automatic CGST, SGST, IGST calculation, HSN/SAC summary, and instant A4 PDF download.
+            </p>
+          </header>
+
           {/* Mobile Editor / Preview Toggle */}
           <div className="no-print xl:hidden flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
             <button
@@ -297,6 +334,93 @@ export default function App() {
             creative={sponsorCreatives['inline-banner']}
             onOpenAdvertiseModal={openAdvertiseModal}
           />
+
+          {/* SEO Overview & FAQ Section */}
+          <section
+            aria-labelledby="seo-guide-heading"
+            className="no-print bg-white border border-slate-200 rounded-lg p-6 space-y-6"
+          >
+            <div>
+              <h2
+                id="seo-guide-heading"
+                className="font-display text-lg font-bold text-slate-900"
+              >
+                Free Online GST Bill Generator for Indian Businesses &amp; Freelancers
+              </h2>
+              <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                India GST Bill helps shopkeepers, agencies, traders, and service providers generate clean A4 billing PDFs without any subscription or login.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
+              <article className="space-y-1.5">
+                <h3 className="font-display text-sm font-bold text-slate-900">
+                  GST Tax Invoice Generator (CGST, SGST &amp; IGST)
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Automatically detects intra-state (CGST + SGST) or inter-state (IGST) supply from your GSTIN and Place of Supply, complete with an HSN/SAC tax summary table.
+                </p>
+              </article>
+
+              <article className="space-y-1.5">
+                <h3 className="font-display text-sm font-bold text-slate-900">
+                  Free Normal Bill &amp; Cash Receipt Maker
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Switch to Normal Bill mode anytime for non-GST retail bills, receipts, and estimates in Indian Rupees (₹) with item discounts and round-off totals.
+                </p>
+              </article>
+
+              <article className="space-y-1.5">
+                <h3 className="font-display text-sm font-bold text-slate-900">
+                  Quotation Maker with 1-Click Invoice Conversion
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Prepare professional business quotations and price proposals with validity dates, save them locally, and convert approved quotes into GST bills in one click.
+                </p>
+              </article>
+            </div>
+
+            <div className="border-t border-slate-200 pt-5 space-y-4">
+              <h2 className="font-display text-base font-bold text-slate-900">
+                Frequently Asked Questions — Free GST Bill Maker India
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <h3 className="text-xs font-bold text-slate-900">
+                    How do I create and download a free GST bill PDF online?
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Fill in Document Details, From (Your Business), Bill To (Customer), and Items &amp; Services, then click Download PDF to save an A4 tax invoice immediately.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-slate-900">
+                    Does this GST bill generator support HSN/SAC codes and GST slabs?
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Yes. Add HSN/SAC codes per item with 0%, 3%, 5%, 12%, 18%, or 28% GST rates, and the PDF automatically includes a compliant HSN/SAC tax breakup table.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-slate-900">
+                    Can I save my business GSTIN, logo, and client list?
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Yes. Use Business &amp; Clients to store your company logo, GSTIN, bank/UPI details, and frequent buyers so every new bill auto-fills in seconds.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-slate-900">
+                    Is my GST billing data private and free to use?
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Yes. All invoices, normal bills, and quotations are generated directly inside your browser with zero watermarks and no paid plans.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
       )}
 
