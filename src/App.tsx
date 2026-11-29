@@ -1,5 +1,5 @@
 import { Eye, PenLine } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AdSlot } from './components/AdSlot';
 import { AdvertiseModal } from './components/AdvertiseModal';
 import { BusinessProfileView } from './components/BusinessProfileView';
@@ -42,7 +42,14 @@ import {
   saveDocumentToHistory,
 } from './utils/storage';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 export default function App() {
+  const isFirstViewRender = useRef(true);
   const [activeView, setActiveView] = useState<WorkspaceView>('editor');
   const [mobilePane, setMobilePane] = useState<'edit' | 'preview'>('edit');
 
@@ -97,6 +104,17 @@ export default function App() {
       document.head.appendChild(ogUrl);
     }
     ogUrl.content = canonicalUrl;
+
+    if (isFirstViewRender.current) {
+      isFirstViewRender.current = false;
+      return;
+    }
+
+    window.gtag?.('event', 'page_view', {
+      page_title: viewTitles[activeView],
+      page_location: canonicalUrl,
+      page_path: activeView === 'editor' ? '/' : `/${activeView}`,
+    });
   }, [activeView]);
 
   const handleSaveCreatives = (next: Record<AdPlacementId, SponsorCreative>) => {
@@ -149,6 +167,10 @@ export default function App() {
   const handleDownloadPdf = (docToExport: BillingDocument = activeDoc) => {
     generateDocumentPdf({ ...docToExport, currency: 'INR' });
     setDownloadModalDocNo(docToExport.docNumber || docToExport.type);
+    window.gtag?.('event', 'download_pdf', {
+      document_type: docToExport.type,
+      document_number: docToExport.docNumber || 'draft',
+    });
   };
 
   const handleSaveDefaultBusiness = (profile: BusinessProfile = activeDoc.seller) => {
