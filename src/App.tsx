@@ -8,6 +8,7 @@ import { GstCalculatorView } from './components/GstCalculatorView';
 import { GstNewsView } from './components/GstNewsView';
 import { LegalPagesView } from './components/LegalPagesView';
 import { LivePreview } from './components/LivePreview';
+import { SeoLandingPageView } from './components/SeoLandingPageView';
 import { TopNav, WorkspaceView } from './components/TopNav';
 import {
   AdPlacementId,
@@ -16,6 +17,7 @@ import {
   saveSponsorCreatives,
 } from './config/ads';
 import { createBlankDocument, createSampleDocument } from './data/indianStates';
+import { SEO_PAGES, getSeoPageBySlug } from './data/seoPages';
 import { BillingDocument, DocumentType, TemplateStyle } from './types/billing';
 import { generateDocumentPdf } from './utils/pdfGenerator';
 import { loadActiveDraft, saveActiveDraft } from './utils/storage';
@@ -26,9 +28,35 @@ declare global {
   }
 }
 
+const VIEW_PATHS: Record<WorkspaceView, string> = {
+  editor: '/',
+  calculator: '/gst-calculator',
+  news: '/gst-news',
+  about: '/about',
+  privacy: '/privacy-policy',
+  terms: '/terms',
+  'free-gst-bill-generator': '/free-gst-bill-generator',
+  'free-gst-invoice-generator-india': '/free-gst-invoice-generator-india',
+  'gst-bill-maker-online': '/gst-bill-maker-online',
+  'gst-invoice-pdf-generator': '/gst-invoice-pdf-generator',
+  'gst-invoice-maker-without-login': '/gst-invoice-maker-without-login',
+  'free-invoice-generator-for-small-business': '/free-invoice-generator-for-small-business',
+  'online-gst-billing-tool': '/online-gst-billing-tool',
+};
+
+function resolveViewFromPath(pathname: string): WorkspaceView {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const match = (Object.entries(VIEW_PATHS) as Array<[WorkspaceView, string]>).find(
+    ([, path]) => path === clean
+  );
+  return match ? match[0] : 'editor';
+}
+
 export default function App() {
   const isFirstViewRender = useRef(true);
-  const [activeView, setActiveView] = useState<WorkspaceView>('editor');
+  const [activeView, setActiveView] = useState<WorkspaceView>(() =>
+    resolveViewFromPath(window.location.pathname)
+  );
   const [mobilePane, setMobilePane] = useState<'edit' | 'preview'>('edit');
 
   const [activeDoc, setActiveDoc] = useState<BillingDocument>(() => {
@@ -50,23 +78,86 @@ export default function App() {
     saveActiveDraft(activeDoc);
   }, [activeDoc]);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveView(resolveViewFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const navigateTo = (view: WorkspaceView) => {
     setActiveView(view);
+    const nextPath = VIEW_PATHS[view] || '/';
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   useEffect(() => {
-    const viewTitles: Record<WorkspaceView, string> = {
-      editor: 'Free GST Bill Generator Online India | India GST Bill',
-      calculator: 'Free Indian GST Calculator Online (CGST, SGST, IGST) | India GST Bill',
-      news: 'Latest GST News & CBIC Updates India | India GST Bill',
-      about: 'About BuzyIndia — India GST Bill',
-      privacy: 'Privacy Policy — India GST Bill (BuzyIndia)',
-      terms: 'Terms & Conditions — India GST Bill (BuzyIndia)',
-    };
-    document.title = viewTitles[activeView];
+    const seoPage = getSeoPageBySlug(activeView);
+    const defaultDesc =
+      'Create free GST tax invoices, normal bills, and quotations online in India. Auto-calculate CGST, SGST, IGST & HSN summary with instant A4 PDF download.';
 
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    const baseTitles: Record<
+      Exclude<WorkspaceView, (typeof SEO_PAGES)[number]['slug']>,
+      { title: string; description: string }
+    > = {
+      editor: {
+        title: 'Free GST Bill Generator Online India | India GST Bill',
+        description: defaultDesc,
+      },
+      calculator: {
+        title: 'Free Indian GST Calculator Online (CGST, SGST, IGST) | India GST Bill',
+        description:
+          'Calculate GST-exclusive or GST-inclusive amounts in Indian Rupees (₹) with automatic CGST + SGST, IGST, Cess, and slab comparisons.',
+      },
+      news: {
+        title: 'Latest GST News & CBIC Updates India | India GST Bill',
+        description:
+          'Read latest Indian GST news, GST Council decisions, CBIC notifications, IMS reconciliation updates, and e-invoicing rules.',
+      },
+      about: {
+        title: 'About BuzyIndia — India GST Bill',
+        description:
+          'Learn about India GST Bill operated by BuzyIndia (www.buzyindia.com), Hagadur, Whitefield, Bengaluru-560066.',
+      },
+      privacy: {
+        title: 'Privacy Policy — India GST Bill (BuzyIndia)',
+        description:
+          'Privacy Policy for India GST Bill by BuzyIndia covering local browser billing data, Google AdSense cookies, and Google Analytics.',
+      },
+      terms: {
+        title: 'Terms & Conditions — India GST Bill (BuzyIndia)',
+        description:
+          'Terms and Conditions for using the free India GST Bill generator, calculator, and GST news tools provided by BuzyIndia.',
+      },
+    };
+
+    const meta = seoPage
+      ? { title: seoPage.metaTitle, description: seoPage.metaDescription }
+      : baseTitles[activeView as keyof typeof baseTitles];
+
+    document.title = meta.title;
+
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, value: string) => {
+      let el = document.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.content = value;
+    };
+
+    setMeta('meta[name="description"]', 'name', 'description', meta.description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
+
+    const canonicalUrl = `${window.location.origin}${VIEW_PATHS[activeView] || '/'}`;
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -74,14 +165,7 @@ export default function App() {
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
-
-    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
-    }
-    ogUrl.content = canonicalUrl;
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
 
     if (isFirstViewRender.current) {
       isFirstViewRender.current = false;
@@ -89,9 +173,9 @@ export default function App() {
     }
 
     window.gtag?.('event', 'page_view', {
-      page_title: viewTitles[activeView],
+      page_title: meta.title,
       page_location: canonicalUrl,
-      page_path: activeView === 'editor' ? '/' : `/${activeView}`,
+      page_path: VIEW_PATHS[activeView] || '/',
     });
   }, [activeView]);
 
@@ -366,63 +450,117 @@ export default function App() {
         <main className="flex-1">
           <LegalPagesView
             page={activeView}
+            inlineCreative={sponsorCreatives['inline-banner']}
             onNavigateLegal={(page) => navigateTo(page)}
             onOpenGenerator={() => navigateTo('editor')}
+            onOpenAdvertiseModal={openAdvertiseModal}
           />
         </main>
       )}
 
-      {/* Footer with Policy, Legal & Sponsor Links */}
+      {(() => {
+        const activeSeoPage = getSeoPageBySlug(activeView);
+        if (!activeSeoPage) return null;
+        return (
+          <main className="flex-1">
+            <SeoLandingPageView
+              page={activeSeoPage}
+              inlineCreative={sponsorCreatives['inline-banner']}
+              onStartBilling={(docType) => handleNewDocument(docType)}
+              onOpenCalculator={() => navigateTo('calculator')}
+              onNavigateSeoPage={(slug) => navigateTo(slug)}
+              onOpenAdvertiseModal={openAdvertiseModal}
+            />
+          </main>
+        );
+      })()}
+
+      {/* Footer with SEO Tool Pages, Policy, Legal & Sponsor Links */}
       <footer className="no-print border-t border-slate-200 bg-white mt-8">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div className="text-center md:text-left">
-            India GST Bill · Free GST Invoice, Normal Bill &amp; Quotation Creator (INR ₹) · By{' '}
-            <a
-              href="https://www.buzyindia.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-slate-700 hover:text-slate-900 underline underline-offset-4"
-            >
-              BuzyIndia
-            </a>
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-4">
+          <div className="pb-4 border-b border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <span className="font-semibold text-slate-700">Popular GST Billing Pages:</span>
+            {SEO_PAGES.map((p) => (
+              <a
+                key={p.slug}
+                href={p.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo(p.slug);
+                }}
+                className={`hover:underline underline-offset-4 ${
+                  activeView === p.slug
+                    ? 'font-semibold text-slate-900 underline'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {p.navLabel}
+              </a>
+            ))}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
-            <button
-              type="button"
-              onClick={() => navigateTo('news')}
-              className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4 cursor-pointer"
-            >
-              GST News
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('about')}
-              className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4 cursor-pointer"
-            >
-              About
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('privacy')}
-              className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4 cursor-pointer"
-            >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo('terms')}
-              className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4 cursor-pointer"
-            >
-              Terms
-            </button>
-            <button
-              type="button"
-              onClick={() => openAdvertiseModal('top-leaderboard')}
-              className="text-slate-600 hover:text-slate-900 font-medium underline underline-offset-4 cursor-pointer"
-            >
-              Advertise / Sponsor
-            </button>
-            <span>© {new Date().getFullYear()} BuzyIndia</span>
+
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div className="text-center md:text-left">
+              India GST Bill · Free GST Invoice, Normal Bill &amp; Quotation Creator (INR ₹) · By{' '}
+              <a
+                href="https://www.buzyindia.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-slate-700 hover:text-slate-900 underline underline-offset-4"
+              >
+                BuzyIndia
+              </a>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+              <a
+                href="/gst-news"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('news');
+                }}
+                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+              >
+                GST News
+              </a>
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('about');
+                }}
+                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+              >
+                About
+              </a>
+              <a
+                href="/privacy-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('privacy');
+                }}
+                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="/terms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('terms');
+                }}
+                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+              >
+                Terms
+              </a>
+              <button
+                type="button"
+                onClick={() => openAdvertiseModal('top-leaderboard')}
+                className="text-slate-600 hover:text-slate-900 font-medium underline underline-offset-4 cursor-pointer"
+              >
+                Advertise / Sponsor
+              </button>
+              <span>© {new Date().getFullYear()} BuzyIndia</span>
+            </div>
           </div>
         </div>
       </footer>

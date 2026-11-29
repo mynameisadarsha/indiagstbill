@@ -1,17 +1,23 @@
 import { Building2, ExternalLink, FileCheck2, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { AdPlacementId, SponsorCreative } from '../config/ads';
+import { AdSlot } from './AdSlot';
 
 export type LegalPageType = 'about' | 'privacy' | 'terms';
 
 interface LegalPagesViewProps {
   page: LegalPageType;
+  inlineCreative: SponsorCreative;
   onNavigateLegal: (page: LegalPageType) => void;
   onOpenGenerator: () => void;
+  onOpenAdvertiseModal: (placementId: AdPlacementId) => void;
 }
 
 export function LegalPagesView({
   page,
+  inlineCreative,
   onNavigateLegal,
   onOpenGenerator,
+  onOpenAdvertiseModal,
 }: LegalPagesViewProps) {
   return (
     <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-8 space-y-6">
@@ -307,6 +313,12 @@ export function LegalPagesView({
           </div>
         </article>
       )}
+
+      <AdSlot
+        placementId="inline-banner"
+        creative={inlineCreative}
+        onOpenAdvertiseModal={onOpenAdvertiseModal}
+      />
     </div>
   );
 }

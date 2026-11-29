@@ -1,0 +1,168 @@
+import { ArrowRight, Calculator, CheckCircle2, FileText } from 'lucide-react';
+import { AdPlacementId, SponsorCreative } from '../config/ads';
+import { SEO_PAGES, SeoPageConfig, SeoPageSlug } from '../data/seoPages';
+import { DocumentType } from '../types/billing';
+import { AdSlot } from './AdSlot';
+
+interface SeoLandingPageViewProps {
+  page: SeoPageConfig;
+  inlineCreative: SponsorCreative;
+  onStartBilling: (docType: DocumentType) => void;
+  onOpenCalculator: () => void;
+  onNavigateSeoPage: (slug: SeoPageSlug) => void;
+  onOpenAdvertiseModal: (placementId: AdPlacementId) => void;
+}
+
+export function SeoLandingPageView({
+  page,
+  inlineCreative,
+  onStartBilling,
+  onOpenCalculator,
+  onNavigateSeoPage,
+  onOpenAdvertiseModal,
+}: SeoLandingPageViewProps) {
+  const relatedPages = SEO_PAGES.filter((p) => p.slug !== page.slug);
+
+  return (
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-8">
+      {/* Primary Hero Section */}
+      <header className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5">
+        <div className="space-y-2 max-w-3xl">
+          <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            {page.kicker}
+          </div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            {page.h1}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{page.subtitle}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="button"
+            onClick={() => onStartBilling(page.defaultDocType)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <FileText className="w-4 h-4" />
+            <span>{page.primaryCta}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onStartBilling('normal')}
+            className="px-4 py-2.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+          >
+            Create Normal Bill
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onStartBilling('quotation')}
+            className="px-4 py-2.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+          >
+            Create Quotation
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenCalculator}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <Calculator className="w-3.5 h-3.5" />
+            <span>GST Calculator</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Feature Highlights */}
+      <section aria-label="Key capabilities" className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {page.highlights.map((item) => (
+          <article
+            key={item.title}
+            className="bg-white border border-slate-200 rounded-lg p-5 space-y-2"
+          >
+            <h2 className="font-display text-base font-bold text-slate-900">{item.title}</h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.body}</p>
+          </article>
+        ))}
+      </section>
+
+      {/* Step-by-Step Workflow */}
+      <section className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+        <h2 className="font-display text-lg font-bold text-slate-900">
+          How to Use {page.h1} in 3 Simple Steps
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {page.steps.map((s) => (
+            <div key={s.step} className="space-y-1.5">
+              <div className="font-mono-num text-xs font-bold text-slate-400">STEP {s.step}</div>
+              <h3 className="font-display text-sm font-bold text-slate-900">{s.title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Inline Ad / Sponsor Placement on Every Page */}
+      <AdSlot
+        placementId="inline-banner"
+        creative={inlineCreative}
+        onOpenAdvertiseModal={onOpenAdvertiseModal}
+      />
+
+      {/* Checklist & FAQs */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+          <h2 className="font-display text-base font-bold text-slate-900">{page.checklistTitle}</h2>
+          <ul className="space-y-2.5">
+            {page.checklist.map((point, idx) => (
+              <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span className="leading-relaxed">{point}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+          <h2 className="font-display text-base font-bold text-slate-900">
+            Frequently Asked Questions — {page.h1}
+          </h2>
+          <div className="divide-y divide-slate-200">
+            {page.faqs.map((faq, idx) => (
+              <div key={idx} className="py-3 first:pt-0 last:pb-0">
+                <h3 className="text-sm font-semibold text-slate-900">{faq.question}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Internal Links to All Related GST Billing Pages */}
+      <section className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+        <h2 className="font-display text-sm font-bold text-slate-900">
+          More Free Indian GST Billing Pages
+        </h2>
+        <div className="flex flex-wrap gap-2.5">
+          {relatedPages.map((rel) => (
+            <a
+              key={rel.slug}
+              href={rel.path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateSeoPage(rel.slug);
+              }}
+              className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-900 hover:text-white border border-slate-200 rounded-md transition-colors"
+            >
+              {rel.navLabel}
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

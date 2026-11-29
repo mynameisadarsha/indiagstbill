@@ -1,6 +1,14 @@
 import { Calculator, FileText, Info, Newspaper } from 'lucide-react';
+import { SeoPageSlug } from '../data/seoPages';
 
-export type WorkspaceView = 'editor' | 'calculator' | 'news' | 'about' | 'privacy' | 'terms';
+export type WorkspaceView =
+  | 'editor'
+  | 'calculator'
+  | 'news'
+  | 'about'
+  | 'privacy'
+  | 'terms'
+  | SeoPageSlug;
 
 interface TopNavProps {
   activeView: WorkspaceView;
