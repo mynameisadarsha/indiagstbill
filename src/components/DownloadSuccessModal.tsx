@@ -1,4 +1,4 @@
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, Save, X } from 'lucide-react';
 import { AdPlacementId, SponsorCreative } from '../config/ads';
 import { AdSlot } from './AdSlot';
 
@@ -6,6 +6,7 @@ interface DownloadSuccessModalProps {
   isOpen: boolean;
   docNumber: string;
   creative: SponsorCreative;
+  onSaveBill: () => void;
   onOpenAdvertiseModal: (placementId: AdPlacementId) => void;
   onClose: () => void;
 }
@@ -14,6 +15,7 @@ export function DownloadSuccessModal({
   isOpen,
   docNumber,
   creative,
+  onSaveBill,
   onOpenAdvertiseModal,
   onClose,
 }: DownloadSuccessModalProps) {
@@ -59,7 +61,18 @@ export function DownloadSuccessModal({
           }}
         />
 
-        <div className="flex items-center justify-end gap-3 pt-1">
+        <div className="flex items-center justify-between gap-3 pt-1">
+          <button
+            type="button"
+            onClick={() => {
+              onSaveBill();
+              onClose();
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md cursor-pointer"
+          >
+            <Save className="w-3.5 h-3.5" />
+            <span>Save Bill</span>
+          </button>
           <button
             type="button"
             onClick={onClose}

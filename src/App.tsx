@@ -8,6 +8,7 @@ import { GstCalculatorView } from './components/GstCalculatorView';
 import { GstNewsView } from './components/GstNewsView';
 import { LegalPagesView } from './components/LegalPagesView';
 import { LivePreview } from './components/LivePreview';
+import { SavedDocumentsView } from './components/SavedDocumentsView';
 import { SeoLandingPageView } from './components/SeoLandingPageView';
 import { TopNav, WorkspaceView } from './components/TopNav';
 import {
@@ -16,11 +17,22 @@ import {
   loadSponsorCreatives,
   saveSponsorCreatives,
 } from './config/ads';
-import { createBlankDocument, createSampleDocument } from './data/indianStates';
+import {
+  addDaysIso,
+  createBlankDocument,
+  createSampleDocument,
+  todayIso,
+} from './data/indianStates';
 import { SEO_PAGES, getSeoPageBySlug } from './data/seoPages';
 import { BillingDocument, DocumentType, TemplateStyle } from './types/billing';
 import { generateDocumentPdf } from './utils/pdfGenerator';
-import { loadActiveDraft, saveActiveDraft } from './utils/storage';
+import {
+  deleteDocumentFromHistory,
+  loadActiveDraft,
+  loadSavedDocuments,
+  saveActiveDraft,
+  saveDocumentToHistory,
+} from './utils/storage';
 
 declare global {
   interface Window {
@@ -30,6 +42,7 @@ declare global {
 
 const VIEW_PATHS: Record<WorkspaceView, string> = {
   editor: '/',
+  saved: '/saved-bills',
   calculator: '/gst-calculator',
   news: '/gst-news',
   about: '/about',
@@ -64,6 +77,7 @@ export default function App() {
     if (draft) return draft;
     return createBlankDocument('gst');
   });
+  const [savedDocs, setSavedDocs] = useState<BillingDocument[]>(() => loadSavedDocuments());
 
   const [sponsorCreatives, setSponsorCreatives] = useState<
     Record<AdPlacementId, SponsorCreative>
@@ -107,6 +121,11 @@ export default function App() {
       editor: {
         title: 'Free GST Bill Generator Online India | India GST Bill',
         description: defaultDesc,
+      },
+      saved: {
+        title: 'Saved Bills & Quotations | India GST Bill',
+        description:
+          'View, edit, duplicate, download A4 PDFs, or convert saved GST invoices, normal bills, and quotations stored locally in your browser.',
       },
       calculator: {
         title: 'Free Indian GST Calculator Online (CGST, SGST, IGST) | India GST Bill',
@@ -219,6 +238,58 @@ export default function App() {
     setActiveDoc(createSampleDocument(activeDoc.type));
   };
 
+  const handleSaveDocument = (docToSave: BillingDocument = activeDoc) => {
+    const updatedList = saveDocumentToHistory({
+      ...docToSave,
+      currency: 'INR',
+      updatedAt: new Date().toISOString(),
+    });
+    setSavedDocs(updatedList);
+  };
+
+  const handleDeleteDocument = (id: string) => {
+    setSavedDocs(deleteDocumentFromHistory(id));
+  };
+
+  const handleDuplicateDocument = (doc: BillingDocument) => {
+    const prefix = doc.type === 'gst' ? 'INV' : doc.type === 'normal' ? 'BILL' : 'QTN';
+    const nextDoc: BillingDocument = {
+      ...doc,
+      id: `doc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      docNumber: `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`,
+      issueDate: todayIso(),
+      dueDate: addDaysIso(15),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    setSavedDocs(saveDocumentToHistory(nextDoc));
+    setActiveDoc(nextDoc);
+    navigateTo('editor');
+  };
+
+  const handleConvertQuotation = (doc: BillingDocument, targetType: 'gst' | 'normal') => {
+    const prefix = targetType === 'gst' ? 'INV' : 'BILL';
+    const converted: BillingDocument = {
+      ...doc,
+      id: `doc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      type: targetType,
+      currency: 'INR',
+      docNumber: `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`,
+      issueDate: todayIso(),
+      dueDate: addDaysIso(15),
+      includeGstOnQuotation: targetType === 'gst',
+      items: doc.items.map((item) => ({
+        ...item,
+        gstRate: targetType === 'normal' ? 0 : item.gstRate || 18,
+      })),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    setSavedDocs(saveDocumentToHistory(converted));
+    setActiveDoc(converted);
+    navigateTo('editor');
+  };
+
   const handleDownloadPdf = (docToExport: BillingDocument = activeDoc) => {
     generateDocumentPdf({ ...docToExport, currency: 'INR' });
     setDownloadModalDocNo(docToExport.docNumber || docToExport.type);
@@ -251,7 +322,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-      <TopNav activeView={activeView} onNavigate={navigateTo} />
+      <TopNav activeView={activeView} onNavigate={navigateTo} savedCount={savedDocs.length} />
 
       {/* Top Leaderboard Ad / Sponsor Banner */}
       <div className="no-print max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
@@ -310,6 +381,7 @@ export default function App() {
                 onSwitchType={handleSwitchType}
                 onNewDocument={() => handleNewDocument(activeDoc.type)}
                 onLoadSample={handleLoadSample}
+                onSaveDocument={() => handleSaveDocument(activeDoc)}
                 onDownloadPdf={() => handleDownloadPdf(activeDoc)}
               />
             </div>
@@ -425,6 +497,25 @@ export default function App() {
         </main>
       )}
 
+      {activeView === 'saved' && (
+        <main className="flex-1">
+          <SavedDocumentsView
+            documents={savedDocs}
+            inlineCreative={sponsorCreatives['inline-banner']}
+            onOpenDocument={(doc) => {
+              setActiveDoc(doc);
+              navigateTo('editor');
+            }}
+            onDownloadPdf={handleDownloadPdf}
+            onDuplicateDocument={handleDuplicateDocument}
+            onConvertQuotation={handleConvertQuotation}
+            onDeleteDocument={handleDeleteDocument}
+            onCreateNew={handleNewDocument}
+            onOpenAdvertiseModal={openAdvertiseModal}
+          />
+        </main>
+      )}
+
       {activeView === 'calculator' && (
         <main className="flex-1">
           <GstCalculatorView
@@ -513,6 +604,16 @@ export default function App() {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
               <a
+                href="/saved-bills"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('saved');
+                }}
+                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+              >
+                Saved Bills
+              </a>
+              <a
                 href="/gst-news"
                 onClick={(e) => {
                   e.preventDefault();
@@ -569,6 +670,7 @@ export default function App() {
         isOpen={downloadModalDocNo !== null}
         docNumber={downloadModalDocNo || ''}
         creative={sponsorCreatives['post-download-rect']}
+        onSaveBill={() => handleSaveDocument(activeDoc)}
         onOpenAdvertiseModal={openAdvertiseModal}
         onClose={() => setDownloadModalDocNo(null)}
       />
