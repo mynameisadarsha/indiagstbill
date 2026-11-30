@@ -26,9 +26,9 @@ export function SeoLandingPageView({
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-8">
       {/* Primary Hero Section */}
-      <header className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5">
+      <header className="bg-indigo-50/80 border border-indigo-200 rounded-lg p-6 sm:p-8 space-y-5">
         <div className="space-y-2 max-w-3xl">
-          <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <div className="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
             {page.kicker}
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
@@ -80,16 +80,16 @@ export function SeoLandingPageView({
         {page.highlights.map((item) => (
           <article
             key={item.title}
-            className="bg-white border border-slate-200 rounded-lg p-5 space-y-2"
+            className="bg-sky-50/60 border border-sky-200 rounded-lg p-5 space-y-2"
           >
             <h2 className="font-display text-base font-bold text-slate-900">{item.title}</h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.body}</p>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{item.body}</p>
           </article>
         ))}
       </section>
 
       {/* Step-by-Step Workflow */}
-      <section className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+      <section className="bg-emerald-50/55 border border-emerald-200 rounded-lg p-6 space-y-5">
         <h2 className="font-display text-lg font-bold text-slate-900">
           How to Use {page.h1} in 3 Simple Steps
         </h2>
@@ -113,7 +113,7 @@ export function SeoLandingPageView({
 
       {/* Checklist & FAQs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section className="lg:col-span-5 bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+        <section className="lg:col-span-5 bg-teal-50/60 border border-teal-200 rounded-lg p-6 space-y-4">
           <h2 className="font-display text-base font-bold text-slate-900">{page.checklistTitle}</h2>
           <ul className="space-y-2.5">
             {page.checklist.map((point, idx) => (
@@ -125,7 +125,7 @@ export function SeoLandingPageView({
           </ul>
         </section>
 
-        <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+        <section className="lg:col-span-7 bg-slate-100/80 border border-slate-200 rounded-lg p-6 space-y-4">
           <h2 className="font-display text-base font-bold text-slate-900">
             Frequently Asked Questions — {page.h1}
           </h2>
@@ -143,7 +143,7 @@ export function SeoLandingPageView({
       </div>
 
       {/* Internal Links to All Related GST Billing Pages */}
-      <section className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
+      <section className="bg-indigo-50/60 border border-indigo-200 rounded-lg p-5 space-y-3">
         <h2 className="font-display text-sm font-bold text-slate-900">
           More Free Indian GST Billing Pages
         </h2>

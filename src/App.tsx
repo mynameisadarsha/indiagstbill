@@ -336,11 +336,11 @@ export default function App() {
       {activeView === 'editor' && (
         <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
           {/* SEO Primary Heading */}
-          <header className="no-print border-b border-slate-200 pb-3.5">
+          <header className="no-print bg-indigo-50/80 border border-indigo-200 rounded-lg px-5 py-4">
             <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
               Free GST Bill Generator Online — GST Invoice, Normal Bill &amp; Quotation PDF Maker
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+            <p className="text-xs sm:text-sm text-slate-700 mt-1">
               Create GST tax invoices, non-GST normal bills, and quotations in INR (₹) with automatic CGST, SGST, IGST calculation, HSN/SAC summary, and instant A4 PDF download.
             </p>
           </header>
@@ -415,7 +415,7 @@ export default function App() {
           {/* SEO Overview & FAQ Section */}
           <section
             aria-labelledby="seo-guide-heading"
-            className="no-print bg-white border border-slate-200 rounded-lg p-6 space-y-6"
+            className="no-print bg-teal-50/65 border border-teal-200 rounded-lg p-6 space-y-6"
           >
             <div>
               <h2
@@ -424,7 +424,7 @@ export default function App() {
               >
                 Free Online GST Bill Generator for Indian Businesses &amp; Freelancers
               </h2>
-              <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+              <p className="text-sm text-slate-700 mt-1 leading-relaxed">
                 India GST Bill helps shopkeepers, agencies, traders, and service providers generate clean A4 billing PDFs without any subscription or login.
               </p>
             </div>
@@ -434,7 +434,7 @@ export default function App() {
                 <h3 className="font-display text-sm font-bold text-slate-900">
                   GST Tax Invoice Generator (CGST, SGST &amp; IGST)
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed">
                   Automatically detects intra-state (CGST + SGST) or inter-state (IGST) supply from your GSTIN and Place of Supply, complete with an HSN/SAC tax summary table.
                 </p>
               </article>
@@ -443,7 +443,7 @@ export default function App() {
                 <h3 className="font-display text-sm font-bold text-slate-900">
                   Free Normal Bill &amp; Cash Receipt Maker
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed">
                   Switch to Normal Bill mode anytime for non-GST retail bills, receipts, and estimates in Indian Rupees (₹) with item discounts and round-off totals.
                 </p>
               </article>
@@ -452,13 +452,13 @@ export default function App() {
                 <h3 className="font-display text-sm font-bold text-slate-900">
                   Quotation Maker with Instant A4 PDF Export
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed">
                   Prepare professional business quotations and price proposals with validity dates, custom subject lines, and instant A4 PDF downloads.
                 </p>
               </article>
             </div>
 
-            <div className="border-t border-slate-200 pt-5 space-y-4">
+            <div className="border-t border-teal-200 pt-5 space-y-4">
               <h2 className="font-display text-base font-bold text-slate-900">
                 Frequently Asked Questions — Free GST Bill Maker India
               </h2>
@@ -571,10 +571,10 @@ export default function App() {
       })()}
 
       {/* Footer with SEO Tool Pages, Policy, Legal & Sponsor Links */}
-      <footer className="no-print border-t border-slate-200 bg-white mt-8">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-4">
-          <div className="pb-4 border-b border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-            <span className="font-semibold text-slate-700">Popular GST Billing Pages:</span>
+      <footer className="no-print border-t border-slate-800 bg-slate-900 text-slate-300 mt-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-4">
+          <div className="pb-4 border-b border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <span className="font-semibold text-white">Popular GST Billing Pages:</span>
             {SEO_PAGES.map((p) => (
               <a
                 key={p.slug}
@@ -585,8 +585,8 @@ export default function App() {
                 }}
                 className={`hover:underline underline-offset-4 ${
                   activeView === p.slug
-                    ? 'font-semibold text-slate-900 underline'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'font-semibold text-sky-300 underline'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {p.navLabel}
@@ -594,14 +594,14 @@ export default function App() {
             ))}
           </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div className="text-center md:text-left">
               India GST Bill · Free GST Invoice, Normal Bill &amp; Quotation Creator (INR ₹) · By{' '}
               <a
                 href="https://www.buzyindia.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-slate-700 hover:text-slate-900 underline underline-offset-4"
+                className="font-semibold text-sky-300 hover:text-white underline underline-offset-4"
               >
                 BuzyIndia
               </a>
@@ -613,7 +613,7 @@ export default function App() {
                   e.preventDefault();
                   navigateTo('saved');
                 }}
-                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+                className="text-slate-300 hover:text-white font-medium hover:underline underline-offset-4"
               >
                 Saved Bills
               </a>
@@ -623,7 +623,7 @@ export default function App() {
                   e.preventDefault();
                   navigateTo('news');
                 }}
-                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+                className="text-slate-300 hover:text-white font-medium hover:underline underline-offset-4"
               >
                 GST News
               </a>
@@ -633,7 +633,7 @@ export default function App() {
                   e.preventDefault();
                   navigateTo('about');
                 }}
-                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+                className="text-slate-300 hover:text-white font-medium hover:underline underline-offset-4"
               >
                 About
               </a>
@@ -643,7 +643,7 @@ export default function App() {
                   e.preventDefault();
                   navigateTo('privacy');
                 }}
-                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+                className="text-slate-300 hover:text-white font-medium hover:underline underline-offset-4"
               >
                 Privacy Policy
               </a>
@@ -653,18 +653,18 @@ export default function App() {
                   e.preventDefault();
                   navigateTo('terms');
                 }}
-                className="text-slate-600 hover:text-slate-900 font-medium hover:underline underline-offset-4"
+                className="text-slate-300 hover:text-white font-medium hover:underline underline-offset-4"
               >
                 Terms
               </a>
               <button
                 type="button"
                 onClick={() => openAdvertiseModal('top-leaderboard')}
-                className="text-slate-600 hover:text-slate-900 font-medium underline underline-offset-4 cursor-pointer"
+                className="text-amber-300 hover:text-amber-200 font-medium underline underline-offset-4 cursor-pointer"
               >
                 Advertise / Sponsor
               </button>
-              <span>© {new Date().getFullYear()} BuzyIndia</span>
+              <span className="text-slate-400">© {new Date().getFullYear()} BuzyIndia</span>
             </div>
           </div>
         </div>

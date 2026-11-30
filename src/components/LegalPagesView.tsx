@@ -21,7 +21,7 @@ export function LegalPagesView({
 }: LegalPagesViewProps) {
   return (
     <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div className="bg-indigo-50/80 border border-indigo-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
           {(
             [
@@ -55,7 +55,7 @@ export function LegalPagesView({
       </div>
 
       {page === 'about' && (
-        <article className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
+        <article className="bg-slate-100/65 border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
           <header className="space-y-2 border-b border-slate-100 pb-5">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">
               <Building2 className="w-3.5 h-3.5" />
@@ -89,7 +89,7 @@ export function LegalPagesView({
             </ul>
           </section>
 
-          <section className="bg-slate-50 border border-slate-200 rounded-lg p-5 space-y-4">
+          <section className="bg-sky-50/80 border border-sky-200 rounded-lg p-5 space-y-4">
             <h2 className="font-display text-base font-bold text-slate-900">
               Company &amp; Contact Information
             </h2>
@@ -140,7 +140,7 @@ export function LegalPagesView({
       )}
 
       {page === 'privacy' && (
-        <article className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
+        <article className="bg-slate-100/65 border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
           <header className="space-y-2 border-b border-slate-100 pb-5">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -242,7 +242,7 @@ export function LegalPagesView({
       )}
 
       {page === 'terms' && (
-        <article className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
+        <article className="bg-slate-100/65 border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
           <header className="space-y-2 border-b border-slate-100 pb-5">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">
               <FileCheck2 className="w-3.5 h-3.5" />

@@ -51,12 +51,12 @@ export function SavedDocumentsView({
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-indigo-50/80 border border-indigo-200 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-900">
             Saved Bills &amp; Quotations
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-700 mt-1">
             Re-open saved bills stored in your browser, export PDFs anytime, or convert quotations into GST or normal bills.
           </p>
         </div>
@@ -87,7 +87,7 @@ export function SavedDocumentsView({
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="bg-white border border-slate-200 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-slate-100/90 border border-slate-200 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md overflow-x-auto">
           {(
             [

@@ -128,9 +128,9 @@ export function GstNewsView({
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <header className="bg-indigo-50/80 border border-indigo-200 rounded-lg p-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-semibold text-indigo-700 uppercase tracking-wider">
             <Newspaper className="w-3.5 h-3.5" />
             <span>India GST Updates &amp; CBIC Circulars</span>
           </div>
@@ -190,7 +190,7 @@ export function GstNewsView({
         {filteredNews.map((article) => (
           <article
             key={article.id}
-            className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between gap-4"
+            className="bg-sky-50/45 border border-sky-200 rounded-lg p-5 flex flex-col justify-between gap-4"
           >
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">

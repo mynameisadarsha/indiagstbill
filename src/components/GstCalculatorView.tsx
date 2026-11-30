@@ -99,12 +99,12 @@ export function GstCalculatorView({
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-teal-50/80 border border-teal-200 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-900">
             Free Indian GST Calculator Online (INR ₹)
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-700 mt-1">
             Calculate GST-exclusive or GST-inclusive pricing with automatic CGST + SGST and IGST splits.
           </p>
         </div>
@@ -121,7 +121,7 @@ export function GstCalculatorView({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Inputs Panel */}
-        <section className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+        <section className="lg:col-span-6 bg-sky-50/65 border border-sky-200 rounded-lg p-6 space-y-5">
           {/* Calculation Mode */}
           <div>
             <div className="text-xs font-medium text-slate-600 mb-2">Calculation Mode</div>
@@ -286,8 +286,8 @@ export function GstCalculatorView({
         </section>
 
         {/* Right Result Breakdown Panel */}
-        <section className="lg:col-span-6 bg-white border border-slate-200 rounded-lg p-6 space-y-5">
-          <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <section className="lg:col-span-6 bg-emerald-50/55 border border-emerald-200 rounded-lg p-6 space-y-5">
+          <div className="flex items-center justify-between gap-3 pb-3 border-b border-emerald-200/80">
             <div className="flex items-center gap-2">
               <Calculator className="w-4 h-4 text-slate-700" />
               <h2 className="font-display text-base font-bold text-slate-900">
@@ -396,8 +396,8 @@ export function GstCalculatorView({
       </div>
 
       {/* Slab Comparison Table for Entered Amount */}
-      <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <section className="bg-indigo-50/50 border border-indigo-200 rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-sm font-bold text-slate-900">
             Quick Slab Comparison for {formatMoney(grossEntered, 'INR')} (
             {mode === 'exclusive' ? 'Base Price' : 'MRP / Inclusive'})

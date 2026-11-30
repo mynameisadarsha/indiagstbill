@@ -58,8 +58,8 @@ export function AdSlot({ placementId, creative, onOpenAdvertiseModal }: AdSlotPr
           : 'min-h-[100px]';
 
     return (
-      <div className="no-print bg-white border border-slate-200 rounded-lg px-4 py-3">
-        <div className="text-[11px] font-medium text-slate-400 mb-1.5">Advertisement</div>
+      <div className="no-print bg-amber-50/85 border border-amber-200 rounded-lg px-4 py-3">
+        <div className="text-[11px] font-semibold text-amber-800 mb-1.5">Advertisement</div>
         <div className={`w-full flex items-center justify-center overflow-hidden ${heightClass}`}>
           <ins
             ref={insRef}
@@ -86,7 +86,7 @@ export function AdSlot({ placementId, creative, onOpenAdvertiseModal }: AdSlotPr
       }`}
     >
       <div className="min-w-0 space-y-1">
-        <div className="flex items-center gap-2 text-[11px] text-slate-400 font-medium">
+        <div className="flex items-center gap-2 text-[11px] text-amber-800 font-semibold">
           <span>Sponsored</span>
           <span aria-hidden="true">·</span>
           <span>{creative.sponsorName}</span>
@@ -114,7 +114,7 @@ export function AdSlot({ placementId, creative, onOpenAdvertiseModal }: AdSlotPr
         href={creative.targetUrl}
         target="_blank"
         rel="noopener noreferrer sponsored"
-        className={`no-print group block bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-4 py-3.5 transition-colors ${
+        className={`no-print group block bg-amber-50/85 border border-amber-200 hover:border-amber-300 rounded-lg px-4 py-3.5 transition-colors ${
           placementId === 'post-download-rect' ? 'min-h-[210px]' : ''
         }`}
       >
@@ -127,7 +127,7 @@ export function AdSlot({ placementId, creative, onOpenAdvertiseModal }: AdSlotPr
     <button
       type="button"
       onClick={() => onOpenAdvertiseModal(placementId)}
-      className={`no-print group w-full text-left block bg-white border border-slate-200 hover:border-slate-300 rounded-lg px-4 py-3.5 transition-colors cursor-pointer ${
+      className={`no-print group w-full text-left block bg-amber-50/85 border border-amber-200 hover:border-amber-300 rounded-lg px-4 py-3.5 transition-colors cursor-pointer ${
         placementId === 'post-download-rect' ? 'min-h-[210px]' : ''
       }`}
     >

@@ -37,12 +37,12 @@ export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
   ];
 
   return (
-    <header className="no-print sticky top-0 z-30 bg-white border-b border-slate-200">
+    <header className="no-print sticky top-0 z-30 bg-slate-900 border-b border-slate-800">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-8">
         <button
           type="button"
           onClick={() => onNavigate('editor')}
-          className="font-display text-sm sm:text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded"
+          className="font-display text-sm sm:text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
         >
           India GST Bill
         </button>
@@ -62,8 +62,8 @@ export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
                 aria-label={item.label}
                 className={`inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-1 py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer min-w-[42px] sm:min-w-0 ${
                   isActive
-                    ? 'border-blue-600 text-blue-700 font-semibold'
-                    : 'border-transparent text-slate-500 hover:text-blue-700 font-medium'
+                    ? 'border-sky-400 text-sky-300 font-semibold'
+                    : 'border-transparent text-slate-300 hover:text-white font-medium'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
