@@ -62,8 +62,8 @@ export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
                 aria-label={item.label}
                 className={`inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-1 py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer min-w-[42px] sm:min-w-0 ${
                   isActive
-                    ? 'border-slate-900 text-slate-900 font-semibold'
-                    : 'border-transparent text-slate-500 hover:text-slate-900 font-medium'
+                    ? 'border-blue-600 text-blue-700 font-semibold'
+                    : 'border-transparent text-slate-500 hover:text-blue-700 font-medium'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />

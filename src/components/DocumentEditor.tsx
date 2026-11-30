@@ -179,9 +179,21 @@ export function DocumentEditor({
         <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md">
           {(
             [
-              { id: 'gst', label: 'GST Bill' },
-              { id: 'normal', label: 'Normal Bill' },
-              { id: 'quotation', label: 'Quotation' },
+              {
+                id: 'gst',
+                label: 'GST Bill',
+                activeCls: 'bg-blue-600 text-white shadow-xs',
+              },
+              {
+                id: 'normal',
+                label: 'Normal Bill',
+                activeCls: 'bg-emerald-700 text-white shadow-xs',
+              },
+              {
+                id: 'quotation',
+                label: 'Quotation',
+                activeCls: 'bg-amber-700 text-white shadow-xs',
+              },
             ] as const
           ).map((mode) => (
             <button
@@ -190,8 +202,8 @@ export function DocumentEditor({
               onClick={() => onSwitchType(mode.id)}
               className={`px-3.5 py-1.5 text-xs font-semibold rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 doc.type === mode.id
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? mode.activeCls
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
               }`}
             >
               {mode.label}
@@ -209,7 +221,7 @@ export function DocumentEditor({
               onLoadSample();
               notify('Sample data loaded');
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Load Sample</span>
@@ -220,7 +232,7 @@ export function DocumentEditor({
               onNewDocument();
               notify('Started fresh document');
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <FilePlus2 className="w-3.5 h-3.5" />
             <span>New</span>
@@ -231,7 +243,7 @@ export function DocumentEditor({
               onSaveDocument();
               notify('Saved to Saved Bills');
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Save Bill</span>
@@ -429,7 +441,7 @@ export function DocumentEditor({
               </button>
             </div>
           ) : (
-            <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-dashed border-slate-300 rounded-md cursor-pointer transition-colors">
+            <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold text-emerald-700 bg-white hover:bg-emerald-100/70 border border-dashed border-emerald-400 rounded-md cursor-pointer transition-colors">
               <Upload className="w-3.5 h-3.5" />
               <span>Upload Logo</span>
                   <input
@@ -682,7 +694,7 @@ export function DocumentEditor({
           <button
             type="button"
             onClick={addItem}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Item</span>
@@ -705,7 +717,7 @@ export function DocumentEditor({
                     onClick={() => moveItem(idx, -1)}
                     disabled={idx === 0}
                     title="Move up"
-                    className="p-1 text-slate-500 hover:text-slate-900 disabled:opacity-30 cursor-pointer"
+                    className="p-1 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 rounded disabled:opacity-30 cursor-pointer transition-colors"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
@@ -714,7 +726,7 @@ export function DocumentEditor({
                     onClick={() => moveItem(idx, 1)}
                     disabled={idx === doc.items.length - 1}
                     title="Move down"
-                    className="p-1 text-slate-500 hover:text-slate-900 disabled:opacity-30 cursor-pointer"
+                    className="p-1 text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 rounded disabled:opacity-30 cursor-pointer transition-colors"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
@@ -722,7 +734,7 @@ export function DocumentEditor({
                     type="button"
                     onClick={() => duplicateItem(idx)}
                     title="Duplicate item"
-                    className="p-1 text-slate-500 hover:text-slate-900 cursor-pointer"
+                    className="p-1 text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded cursor-pointer transition-colors"
                   >
                     <Copy className="w-3.5 h-3.5" />
                   </button>
@@ -731,7 +743,7 @@ export function DocumentEditor({
                     onClick={() => removeItem(item.id)}
                     disabled={doc.items.length <= 1}
                     title="Remove item"
-                    className="p-1 text-slate-500 hover:text-red-600 disabled:opacity-30 cursor-pointer"
+                    className="p-1 text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded disabled:opacity-30 cursor-pointer transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -839,7 +851,7 @@ export function DocumentEditor({
                           discountType: item.discountType === 'percent' ? 'flat' : 'percent',
                         })
                       }
-                      className="px-2 text-xs font-semibold bg-slate-100 border border-l-0 border-slate-300 rounded-r-md text-slate-700 hover:bg-slate-200 cursor-pointer shrink-0"
+                      className="px-2.5 text-xs font-semibold bg-indigo-50 border border-l-0 border-indigo-200 rounded-r-md text-indigo-700 hover:bg-indigo-100 cursor-pointer shrink-0 transition-colors"
                     >
                       {item.discountType === 'percent' ? '%' : 'Flat'}
                     </button>
@@ -905,7 +917,7 @@ export function DocumentEditor({
                     doc.overallDiscountType === 'percent' ? 'flat' : 'percent'
                   )
                 }
-                className="px-2.5 text-xs font-semibold bg-white border border-l-0 border-slate-300 rounded-r-md text-slate-700 hover:bg-slate-50 cursor-pointer shrink-0"
+                className="px-2.5 text-xs font-semibold bg-indigo-50 border border-l-0 border-indigo-200 rounded-r-md text-indigo-700 hover:bg-indigo-100 cursor-pointer shrink-0 transition-colors"
               >
                 {doc.overallDiscountType === 'percent' ? '%' : 'Flat'}
               </button>
@@ -1020,7 +1032,7 @@ export function DocumentEditor({
               </button>
             </div>
           ) : (
-            <label className="inline-flex items-center gap-2 h-[38px] px-3 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-dashed border-slate-300 rounded-md cursor-pointer transition-colors">
+            <label className="inline-flex items-center gap-2 h-[38px] px-3 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-dashed border-indigo-300 rounded-md cursor-pointer transition-colors">
               <Upload className="w-3.5 h-3.5" />
               <span>Upload Signature Image</span>
               <input
@@ -1049,7 +1061,7 @@ export function DocumentEditor({
               onSaveDocument();
               notify('Saved to Saved Bills');
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Save Bill</span>
@@ -1057,7 +1069,7 @@ export function DocumentEditor({
           <button
             type="button"
             onClick={onDownloadPdf}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>

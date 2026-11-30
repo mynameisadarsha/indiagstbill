@@ -40,10 +40,10 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
               key={style}
               type="button"
               onClick={() => onChangeTemplate(style)}
-              className={`px-3 py-1 text-xs font-medium rounded capitalize whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              className={`px-3 py-1 text-xs font-semibold rounded capitalize whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 doc.templateStyle === style
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
               }`}
             >
               {style}
@@ -56,7 +56,7 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
             type="button"
             onClick={() => setCompactZoom((z) => !z)}
             title={compactZoom ? 'Expand preview' : 'Fit preview'}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {compactZoom ? <ZoomIn className="w-3.5 h-3.5" /> : <ZoomOut className="w-3.5 h-3.5" />}
             <span>{compactZoom ? '100%' : 'Compact'}</span>
@@ -64,7 +64,7 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print</span>
@@ -72,7 +72,7 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
           <button
             type="button"
             onClick={onDownloadPdf}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>
@@ -608,7 +608,7 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
         <button
           type="button"
           onClick={onDownloadPdf}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Download PDF</span>

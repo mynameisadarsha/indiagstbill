@@ -100,7 +100,7 @@ export function AdSlot({ placementId, creative, onOpenAdvertiseModal }: AdSlotPr
       </div>
 
       <div className="shrink-0">
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-900 bg-slate-100 group-hover:bg-slate-900 group-hover:text-white border border-slate-300 group-hover:border-slate-900 rounded-md transition-colors whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 group-hover:bg-blue-700 rounded-md shadow-xs transition-colors whitespace-nowrap">
           <span>{creative.ctaLabel || 'Learn More'}</span>
           {hasTargetUrl && <ExternalLink className="w-3.5 h-3.5" />}
         </span>

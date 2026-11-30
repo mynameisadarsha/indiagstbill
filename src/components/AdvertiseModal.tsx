@@ -83,7 +83,9 @@ export function AdvertiseModal({
               type="button"
               onClick={() => setTab('rates')}
               className={`px-3 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
-                tab === 'rates' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                tab === 'rates'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
               }`}
             >
               Sponsor Placements
@@ -92,7 +94,9 @@ export function AdvertiseModal({
               type="button"
               onClick={() => setTab('manage')}
               className={`px-3 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer ${
-                tab === 'manage' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                tab === 'manage'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
               }`}
             >
               Manage Ads & AdSense
@@ -144,7 +148,7 @@ export function AdvertiseModal({
                       setSelectedSlot(slot.id);
                       setTab('manage');
                     }}
-                    className="px-3 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-md whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-md whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                   >
                     Configure Slot
                   </button>
@@ -280,7 +284,7 @@ export function AdvertiseModal({
                 <button
                   type="button"
                   onClick={handleSave}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-md shadow-xs transition-colors cursor-pointer"
                 >
                   Save Sponsor Ad
                 </button>

@@ -351,7 +351,9 @@ export default function App() {
               type="button"
               onClick={() => setMobilePane('edit')}
               className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                mobilePane === 'edit' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                mobilePane === 'edit'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <PenLine className="w-3.5 h-3.5" />
@@ -361,7 +363,9 @@ export default function App() {
               type="button"
               onClick={() => setMobilePane('preview')}
               className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                mobilePane === 'preview' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                mobilePane === 'preview'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
