@@ -1,22 +1,16 @@
 import { Eye, PenLine } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { AdSlot } from './components/AdSlot';
-import { AdvertiseModal } from './components/AdvertiseModal';
 import { DocumentEditor } from './components/DocumentEditor';
 import { DownloadSuccessModal } from './components/DownloadSuccessModal';
 import { GstCalculatorView } from './components/GstCalculatorView';
+import { GstGuideSection } from './components/GstGuideSection';
 import { GstNewsView } from './components/GstNewsView';
 import { LegalPagesView } from './components/LegalPagesView';
 import { LivePreview } from './components/LivePreview';
 import { SavedDocumentsView } from './components/SavedDocumentsView';
 import { SeoLandingPageView } from './components/SeoLandingPageView';
 import { TopNav, WorkspaceView } from './components/TopNav';
-import {
-  AdPlacementId,
-  SponsorCreative,
-  loadSponsorCreatives,
-  saveSponsorCreatives,
-} from './config/ads';
 import {
   addDaysIso,
   createBlankDocument,
@@ -78,14 +72,6 @@ export default function App() {
     return createBlankDocument('gst');
   });
   const [savedDocs, setSavedDocs] = useState<BillingDocument[]>(() => loadSavedDocuments());
-
-  const [sponsorCreatives, setSponsorCreatives] = useState<
-    Record<AdPlacementId, SponsorCreative>
-  >(() => loadSponsorCreatives());
-  const [advertiseModal, setAdvertiseModal] = useState<{
-    open: boolean;
-    placement: AdPlacementId;
-  }>({ open: false, placement: 'top-leaderboard' });
   const [downloadModalDocNo, setDownloadModalDocNo] = useState<string | null>(null);
 
   useEffect(() => {
@@ -197,15 +183,6 @@ export default function App() {
       page_path: VIEW_PATHS[activeView] || '/',
     });
   }, [activeView]);
-
-  const handleSaveCreatives = (next: Record<AdPlacementId, SponsorCreative>) => {
-    setSponsorCreatives(next);
-    saveSponsorCreatives(next);
-  };
-
-  const openAdvertiseModal = (placement: AdPlacementId = 'top-leaderboard') => {
-    setAdvertiseModal({ open: true, placement });
-  };
 
   const handleSwitchType = (nextType: DocumentType) => {
     if (nextType === activeDoc.type) return;
@@ -324,15 +301,6 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <TopNav activeView={activeView} onNavigate={navigateTo} savedCount={savedDocs.length} />
 
-      {/* Top Leaderboard Ad / Sponsor Banner */}
-      <div className="no-print max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
-        <AdSlot
-          placementId="top-leaderboard"
-          creative={sponsorCreatives['top-leaderboard']}
-          onOpenAdvertiseModal={openAdvertiseModal}
-        />
-      </div>
-
       {activeView === 'editor' && (
         <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
           {/* SEO Primary Heading */}
@@ -405,99 +373,11 @@ export default function App() {
             </div>
           </div>
 
-          {/* Inline Partner / AdSense Banner */}
-          <AdSlot
-            placementId="inline-banner"
-            creative={sponsorCreatives['inline-banner']}
-            onOpenAdvertiseModal={openAdvertiseModal}
-          />
+          {/* Substantial Publisher Guide & FAQ Section */}
+          <GstGuideSection />
 
-          {/* SEO Overview & FAQ Section */}
-          <section
-            aria-labelledby="seo-guide-heading"
-            className="no-print bg-teal-50/65 border border-teal-200 rounded-lg p-6 space-y-6"
-          >
-            <div>
-              <h2
-                id="seo-guide-heading"
-                className="font-display text-lg font-bold text-slate-900"
-              >
-                Free Online GST Bill Generator for Indian Businesses &amp; Freelancers
-              </h2>
-              <p className="text-sm text-slate-700 mt-1 leading-relaxed">
-                India GST Bill helps shopkeepers, agencies, traders, and service providers generate clean A4 billing PDFs without any subscription or login.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
-              <article className="space-y-1.5">
-                <h3 className="font-display text-sm font-bold text-slate-900">
-                  GST Tax Invoice Generator (CGST, SGST &amp; IGST)
-                </h3>
-                <p className="text-xs text-slate-700 leading-relaxed">
-                  Automatically detects intra-state (CGST + SGST) or inter-state (IGST) supply from your GSTIN and Place of Supply, complete with an HSN/SAC tax summary table.
-                </p>
-              </article>
-
-              <article className="space-y-1.5">
-                <h3 className="font-display text-sm font-bold text-slate-900">
-                  Free Normal Bill &amp; Cash Receipt Maker
-                </h3>
-                <p className="text-xs text-slate-700 leading-relaxed">
-                  Switch to Normal Bill mode anytime for non-GST retail bills, receipts, and estimates in Indian Rupees (₹) with item discounts and round-off totals.
-                </p>
-              </article>
-
-              <article className="space-y-1.5">
-                <h3 className="font-display text-sm font-bold text-slate-900">
-                  Quotation Maker with Instant A4 PDF Export
-                </h3>
-                <p className="text-xs text-slate-700 leading-relaxed">
-                  Prepare professional business quotations and price proposals with validity dates, custom subject lines, and instant A4 PDF downloads.
-                </p>
-              </article>
-            </div>
-
-            <div className="border-t border-teal-200 pt-5 space-y-4">
-              <h2 className="font-display text-base font-bold text-slate-900">
-                Frequently Asked Questions — Free GST Bill Maker India
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <h3 className="text-xs font-bold text-slate-900">
-                    How do I create and download a free GST bill PDF online?
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Fill in Document Details, From (Your Business), Bill To (Customer), and Items &amp; Services, then click Download PDF to save an A4 tax invoice immediately.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-xs font-bold text-slate-900">
-                    Does this GST bill generator support HSN/SAC codes and GST slabs?
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Yes. Add HSN/SAC codes per item with 0%, 3%, 5%, 12%, 18%, or 28% GST rates, and the PDF automatically includes a compliant HSN/SAC tax breakup table.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-xs font-bold text-slate-900">
-                    Can I upload my business logo and signature to the PDF?
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Yes. Upload your company logo and signature image directly in the editor and add bank or UPI details for instant inclusion on your A4 PDF invoice.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-xs font-bold text-slate-900">
-                    Is my GST billing data private and free to use?
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Yes. All invoices, normal bills, and quotations are generated directly inside your browser with zero watermarks and no paid plans.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
+          {/* Ad slot positioned exclusively alongside rich publisher content */}
+          <AdSlot placementId="inline-banner" />
         </main>
       )}
 
@@ -505,7 +385,6 @@ export default function App() {
         <main className="flex-1">
           <SavedDocumentsView
             documents={savedDocs}
-            inlineCreative={sponsorCreatives['inline-banner']}
             onOpenDocument={(doc) => {
               setActiveDoc(doc);
               navigateTo('editor');
@@ -515,26 +394,19 @@ export default function App() {
             onConvertQuotation={handleConvertQuotation}
             onDeleteDocument={handleDeleteDocument}
             onCreateNew={handleNewDocument}
-            onOpenAdvertiseModal={openAdvertiseModal}
           />
         </main>
       )}
 
       {activeView === 'calculator' && (
         <main className="flex-1">
-          <GstCalculatorView
-            inlineCreative={sponsorCreatives['inline-banner']}
-            onOpenAdvertiseModal={openAdvertiseModal}
-            onCreateGstBillFromCalc={handleCreateGstBillFromCalc}
-          />
+          <GstCalculatorView onCreateGstBillFromCalc={handleCreateGstBillFromCalc} />
         </main>
       )}
 
       {activeView === 'news' && (
         <main className="flex-1">
           <GstNewsView
-            inlineCreative={sponsorCreatives['inline-banner']}
-            onOpenAdvertiseModal={openAdvertiseModal}
             onOpenCalculator={() => navigateTo('calculator')}
             onOpenGenerator={() => navigateTo('editor')}
           />
@@ -545,10 +417,8 @@ export default function App() {
         <main className="flex-1">
           <LegalPagesView
             page={activeView}
-            inlineCreative={sponsorCreatives['inline-banner']}
             onNavigateLegal={(page) => navigateTo(page)}
             onOpenGenerator={() => navigateTo('editor')}
-            onOpenAdvertiseModal={openAdvertiseModal}
           />
         </main>
       )}
@@ -560,11 +430,9 @@ export default function App() {
           <main className="flex-1">
             <SeoLandingPageView
               page={activeSeoPage}
-              inlineCreative={sponsorCreatives['inline-banner']}
               onStartBilling={(docType) => handleNewDocument(docType)}
               onOpenCalculator={() => navigateTo('calculator')}
               onNavigateSeoPage={(slug) => navigateTo(slug)}
-              onOpenAdvertiseModal={openAdvertiseModal}
             />
           </main>
         );
@@ -657,13 +525,6 @@ export default function App() {
               >
                 Terms
               </a>
-              <button
-                type="button"
-                onClick={() => openAdvertiseModal('top-leaderboard')}
-                className="text-amber-300 hover:text-amber-200 font-medium underline underline-offset-4 cursor-pointer"
-              >
-                Advertise / Sponsor
-              </button>
               <span className="text-slate-400">© {new Date().getFullYear()} BuzyIndia</span>
             </div>
           </div>
@@ -673,18 +534,8 @@ export default function App() {
       <DownloadSuccessModal
         isOpen={downloadModalDocNo !== null}
         docNumber={downloadModalDocNo || ''}
-        creative={sponsorCreatives['post-download-rect']}
         onSaveBill={() => handleSaveDocument(activeDoc)}
-        onOpenAdvertiseModal={openAdvertiseModal}
         onClose={() => setDownloadModalDocNo(null)}
-      />
-
-      <AdvertiseModal
-        isOpen={advertiseModal.open}
-        initialPlacement={advertiseModal.placement}
-        creatives={sponsorCreatives}
-        onSaveCreatives={handleSaveCreatives}
-        onClose={() => setAdvertiseModal((prev) => ({ ...prev, open: false }))}
       />
     </div>
   );

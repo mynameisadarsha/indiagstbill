@@ -1,25 +1,20 @@
 import { ArrowRight, Calculator, CheckCircle2, FileText } from 'lucide-react';
-import { AdPlacementId, SponsorCreative } from '../config/ads';
 import { SEO_PAGES, SeoPageConfig, SeoPageSlug } from '../data/seoPages';
 import { DocumentType } from '../types/billing';
 import { AdSlot } from './AdSlot';
 
 interface SeoLandingPageViewProps {
   page: SeoPageConfig;
-  inlineCreative: SponsorCreative;
   onStartBilling: (docType: DocumentType) => void;
   onOpenCalculator: () => void;
   onNavigateSeoPage: (slug: SeoPageSlug) => void;
-  onOpenAdvertiseModal: (placementId: AdPlacementId) => void;
 }
 
 export function SeoLandingPageView({
   page,
-  inlineCreative,
   onStartBilling,
   onOpenCalculator,
   onNavigateSeoPage,
-  onOpenAdvertiseModal,
 }: SeoLandingPageViewProps) {
   const relatedPages = SEO_PAGES.filter((p) => p.slug !== page.slug);
 
@@ -96,20 +91,26 @@ export function SeoLandingPageView({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {page.steps.map((s) => (
             <div key={s.step} className="space-y-1.5">
-              <div className="font-mono-num text-xs font-bold text-slate-400">STEP {s.step}</div>
+              <div className="font-mono-num text-xs font-bold text-slate-500">STEP {s.step}</div>
               <h3 className="font-display text-sm font-bold text-slate-900">{s.title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">{s.detail}</p>
+              <p className="text-xs text-slate-700 leading-relaxed">{s.detail}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Inline Ad / Sponsor Placement on Every Page */}
-      <AdSlot
-        placementId="inline-banner"
-        creative={inlineCreative}
-        onOpenAdvertiseModal={onOpenAdvertiseModal}
-      />
+      {/* Deep Editorial Guide Specific to This Topic */}
+      <section className="bg-white border border-slate-200 rounded-lg p-6 space-y-3.5">
+        <h2 className="font-display text-lg font-bold text-slate-900">{page.guideTitle}</h2>
+        <div className="space-y-3 text-sm text-slate-700 leading-relaxed max-w-4xl">
+          {page.guideParagraphs.map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))}
+        </div>
+      </section>
+
+      {/* Ad placement strictly beside/below rich guide content */}
+      <AdSlot placementId="inline-banner" />
 
       {/* Checklist & FAQs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

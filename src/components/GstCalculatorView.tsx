@@ -1,12 +1,9 @@
 import { ArrowRight, Calculator, Check, Copy, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { AdPlacementId, SponsorCreative } from '../config/ads';
 import { amountToWords, formatMoney, round2 } from '../utils/calculations';
 import { AdSlot } from './AdSlot';
 
 interface GstCalculatorViewProps {
-  inlineCreative: SponsorCreative;
-  onOpenAdvertiseModal: (placementId: AdPlacementId) => void;
   onCreateGstBillFromCalc: (params: {
     baseRate: number;
     quantity: number;
@@ -30,8 +27,6 @@ const SLAB_GUIDE: Array<{ rate: number; examples: string }> = [
 ];
 
 export function GstCalculatorView({
-  inlineCreative,
-  onOpenAdvertiseModal,
   onCreateGstBillFromCalc,
 }: GstCalculatorViewProps) {
   const [mode, setMode] = useState<CalcMode>('exclusive');
@@ -455,11 +450,62 @@ export function GstCalculatorView({
         </div>
       </section>
 
-      <AdSlot
-        placementId="inline-banner"
-        creative={inlineCreative}
-        onOpenAdvertiseModal={onOpenAdvertiseModal}
-      />
+      {/* Detailed GST Calculation Formulas & Guide */}
+      <section className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+        <div className="space-y-2">
+          <h2 className="font-display text-lg font-bold text-slate-900">
+            How GST Is Calculated in India: Exclusive vs. Inclusive Formulas
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Whether you are quoting a wholesale B2B rate before tax or extracting GST out of a retail Maximum Retail Price (MRP), using the right mathematical formula prevents under-collection or Input Tax Credit (ITC) mismatches in GSTR-1 and GSTR-3B.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <article className="bg-sky-50/65 border border-sky-200 rounded-lg p-4 space-y-2">
+            <h3 className="font-display text-sm font-bold text-slate-900">
+              1. Adding GST (GST-Exclusive Pricing)
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Used for most B2B invoices where tax is added on top of the net product price:
+            </p>
+            <div className="bg-white border border-sky-200 rounded p-3 font-mono-num text-xs text-slate-800 space-y-1">
+              <div>GST Amount = (Base Price × GST %) ÷ 100</div>
+              <div>Final Price = Base Price + GST Amount</div>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Example: On a <span className="font-mono-num font-semibold">₹10,000</span> base rate at <strong>18% GST</strong>, total GST is <span className="font-mono-num font-semibold">₹1,800</span> (₹900 CGST + ₹900 SGST for intra-state, or ₹1,800 IGST for inter-state), giving a grand total of <span className="font-mono-num font-semibold">₹11,800</span>.
+            </p>
+          </article>
+
+          <article className="bg-emerald-50/60 border border-emerald-200 rounded-lg p-4 space-y-2">
+            <h3 className="font-display text-sm font-bold text-slate-900">
+              2. Removing GST (GST-Inclusive / Reverse Calculation)
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Used when the customer pays an all-inclusive MRP and you need to find the taxable value inside it:
+            </p>
+            <div className="bg-white border border-emerald-200 rounded p-3 font-mono-num text-xs text-slate-800 space-y-1">
+              <div>Taxable Base = Gross Total ÷ (1 + GST % ÷ 100)</div>
+              <div>GST Included = Gross Total − Taxable Base</div>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Example: If a product sells at <span className="font-mono-num font-semibold">₹11,800</span> inclusive of <strong>18% GST</strong>, dividing by <span className="font-mono-num">1.18</span> reveals a taxable base of <span className="font-mono-num font-semibold">₹10,000</span> and embedded GST of <span className="font-mono-num font-semibold">₹1,800</span>.
+            </p>
+          </article>
+        </div>
+
+        <div className="border-t border-slate-200 pt-4 space-y-2">
+          <h3 className="font-display text-sm font-bold text-slate-900">
+            Understanding GST Compensation Cess &amp; Input Tax Credit (ITC)
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Certain luxury or sin goods (such as motor vehicles, aerated beverages, and tobacco products) attract an additional GST Compensation Cess on top of the 28% slab, calculated on the same base taxable value. Registered businesses purchasing goods or services for business use can normally claim Input Tax Credit on CGST, SGST, and IGST—reducing net tax payable at the end of the month—provided a compliant Tax Invoice bearing the buyer&apos;s GSTIN is issued and reflected in GSTR-2B.
+          </p>
+        </div>
+      </section>
+
+      <AdSlot placementId="inline-banner" />
     </div>
   );
 }

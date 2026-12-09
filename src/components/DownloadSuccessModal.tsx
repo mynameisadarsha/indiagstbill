@@ -1,22 +1,16 @@
 import { CheckCircle2, Save, X } from 'lucide-react';
-import { AdPlacementId, SponsorCreative } from '../config/ads';
-import { AdSlot } from './AdSlot';
 
 interface DownloadSuccessModalProps {
   isOpen: boolean;
   docNumber: string;
-  creative: SponsorCreative;
   onSaveBill: () => void;
-  onOpenAdvertiseModal: (placementId: AdPlacementId) => void;
   onClose: () => void;
 }
 
 export function DownloadSuccessModal({
   isOpen,
   docNumber,
-  creative,
   onSaveBill,
-  onOpenAdvertiseModal,
   onClose,
 }: DownloadSuccessModalProps) {
   if (!isOpen) return null;
@@ -36,8 +30,8 @@ export function DownloadSuccessModal({
               <h2 id="download-ready-title" className="font-display text-base font-bold text-slate-900">
                 PDF Downloaded
               </h2>
-              <p className="text-xs text-slate-600 mt-0.5 font-mono-num">
-                {(docNumber || 'document').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf is ready.
+              <p className="text-xs text-slate-600 mt-1 font-mono-num">
+                {(docNumber || 'document').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf has been saved to your device.
               </p>
             </div>
           </div>
@@ -51,15 +45,9 @@ export function DownloadSuccessModal({
           </button>
         </div>
 
-        {/* High-intent Post-Download Ad / Sponsor Placement */}
-        <AdSlot
-          placementId="post-download-rect"
-          creative={creative}
-          onOpenAdvertiseModal={(slotId) => {
-            onClose();
-            onOpenAdvertiseModal(slotId);
-          }}
-        />
+        <p className="text-xs text-slate-600 leading-relaxed">
+          You can save a copy of this document in your browser&apos;s Saved Bills list to re-edit, duplicate, or export again later.
+        </p>
 
         <div className="flex items-center justify-between gap-3 pt-1">
           <button

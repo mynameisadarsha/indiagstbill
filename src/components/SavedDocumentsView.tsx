@@ -1,20 +1,16 @@
 import { ArrowRightLeft, Copy, Download, FileText, Search, Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import { AdPlacementId, SponsorCreative } from '../config/ads';
 import { BillingDocument, DocumentType } from '../types/billing';
 import { calculateDocumentTotals, formatMoney } from '../utils/calculations';
-import { AdSlot } from './AdSlot';
 
 interface SavedDocumentsViewProps {
   documents: BillingDocument[];
-  inlineCreative: SponsorCreative;
   onOpenDocument: (doc: BillingDocument) => void;
   onDownloadPdf: (doc: BillingDocument) => void;
   onDuplicateDocument: (doc: BillingDocument) => void;
   onConvertQuotation: (doc: BillingDocument, targetType: 'gst' | 'normal') => void;
   onDeleteDocument: (id: string) => void;
   onCreateNew: (type: DocumentType) => void;
-  onOpenAdvertiseModal: (placementId: AdPlacementId) => void;
 }
 
 const TYPE_LABEL: Record<DocumentType, string> = {
@@ -25,14 +21,12 @@ const TYPE_LABEL: Record<DocumentType, string> = {
 
 export function SavedDocumentsView({
   documents,
-  inlineCreative,
   onOpenDocument,
   onDownloadPdf,
   onDuplicateDocument,
   onConvertQuotation,
   onDeleteDocument,
   onCreateNew,
-  onOpenAdvertiseModal,
 }: SavedDocumentsViewProps) {
   const [filterType, setFilterType] = useState<'all' | DocumentType>('all');
   const [query, setQuery] = useState('');
@@ -243,12 +237,6 @@ export function SavedDocumentsView({
           })}
         </div>
       )}
-
-      <AdSlot
-        placementId="inline-banner"
-        creative={inlineCreative}
-        onOpenAdvertiseModal={onOpenAdvertiseModal}
-      />
     </div>
   );
 }

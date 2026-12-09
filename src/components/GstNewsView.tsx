@@ -1,11 +1,8 @@
 import { ArrowUpRight, Calendar, Newspaper } from 'lucide-react';
 import { useState } from 'react';
-import { AdPlacementId, SponsorCreative } from '../config/ads';
 import { AdSlot } from './AdSlot';
 
 interface GstNewsViewProps {
-  inlineCreative: SponsorCreative;
-  onOpenAdvertiseModal: (placementId: AdPlacementId) => void;
   onOpenCalculator: () => void;
   onOpenGenerator: () => void;
 }
@@ -20,6 +17,7 @@ interface GstNewsArticle {
   reference: string;
   title: string;
   summary: string;
+  analysis: string;
   keyPoints: string[];
   sourceName: string;
   sourceUrl: string;
@@ -35,10 +33,12 @@ const GST_NEWS_ITEMS: GstNewsArticle[] = [
     title: 'CBIC Introduces System-Driven Automatic GST Registration Cancellation',
     summary:
       'Following the 57th GST Council recommendations, CBIC notified an automated, system-driven process for voluntary GST registration cancellation for eligible taxpayers starting December 1, 2026.',
+    analysis:
+      'Previously, small traders and startups shutting down a branch or falling below the turnover threshold often waited months for jurisdictional tax officers to verify voluntary cancellation applications, during which nil returns still had to be filed every month to avoid late fees. Under the updated workflow, the GST common portal validates key risk parameters electronically—removing the earlier ₹2.5 lakh Input Tax Credit (ITC) bottleneck and easing upfront GSTR-10 final return dependencies—so compliant MSMEs receive faster automated approval.',
     keyPoints: [
-      'Removes earlier ₹2.5 lakh ITC threshold bottlenecks for eligible exits.',
+      'Removes earlier ₹2.5 lakh ITC threshold bottlenecks for eligible voluntary exits.',
       'Streamlines initial constraints around prior GSTR-10 final return conditions.',
-      'Aims to reduce manual officer delays for small businesses closing operations.',
+      'Reduces manual officer follow-ups and recurring nil-return late fees for closing businesses.',
     ],
     sourceName: 'CBIC Official Portal',
     sourceUrl: 'https://www.cbic.gov.in',
@@ -52,10 +52,12 @@ const GST_NEWS_ITEMS: GstNewsArticle[] = [
     title: 'E-Invoicing Mandate Expanding to RCM Self-Invoices (RCMDOM & RCMIMP)',
     summary:
       'GSTN issued an advisory detailing the expansion of e-invoicing to recipient-generated self-invoices under the Reverse Charge Mechanism (RCM), with voluntary adoption opening ahead of the January 1, 2027 mandate.',
+    analysis:
+      'Under Section 31(3)(f) of the CGST Act, registered businesses receiving specified taxable goods or services from unregistered suppliers—or importing services from abroad—must issue a self-invoice and pay tax under Reverse Charge. By introducing dedicated document codes RCMDOM (domestic unregistered vendor purchases) and RCMIMP (import of services) on the Invoice Registration Portal (IRP), tax authorities aim to reconcile self-assessed RCM liabilities directly with GSTR-3B and eliminate clerical mismatches during audits.',
     keyPoints: [
       'RCMDOM covers taxable domestic supplies received from unregistered vendors.',
       'RCMIMP covers import of services from overseas suppliers under reverse charge.',
-      'Businesses are advised to update ERP and billing workflows during the trial window.',
+      'Applies to taxpayers already covered by the ₹5 Crore AATO e-invoicing threshold.',
     ],
     sourceName: 'GST Portal Advisories',
     sourceUrl: 'https://www.gst.gov.in',
@@ -69,9 +71,11 @@ const GST_NEWS_ITEMS: GstNewsArticle[] = [
     title: 'Invoice Management System (IMS) & GSTR-1A Reconciliation Upgrades',
     summary:
       'GSTN rolled out enhancements to the Invoice Management System (IMS), allowing buyers to record remarks when rejecting or keeping supplier invoices pending, alongside an Excel-based IMS Offline Tool.',
+    analysis:
+      'The Invoice Management System sits between a supplier’s GSTR-1 filing and the buyer’s GSTR-2B auto-drafted credit statement. If a supplier makes an error in GSTIN, taxable value, or HSN code, they can correct it immediately using Form GSTR-1A before filing GSTR-3B, and the correction syncs straight into the buyer’s IMS inbox. Issuing accurate Tax Invoices with clean HSN/SAC summaries from the start ensures your buyers accept your bills without marking them pending or rejected.',
     keyPoints: [
       'Supplier corrections filed via GSTR-1A sync dynamically into the buyer’s IMS dashboard.',
-      'Buyers can declare availed ITC and execute partial or full ITC reversals.',
+      'Buyers can declare availed ITC, record rejection remarks, or reverse credit cleanly.',
       'Unacted records are deemed accepted and flow automatically into GSTR-2B.',
     ],
     sourceName: 'GSTN Portal',
@@ -86,10 +90,12 @@ const GST_NEWS_ITEMS: GstNewsArticle[] = [
     title: 'Proposed GST Law Overhaul to Protect Genuine Buyers’ Input Tax Credit',
     summary:
       'CBIC forwarded draft amendments to the GST Council Secretariat aimed at safeguarding bona fide recipients from supplier tax defaults while targeting fraudulent invoice issuers.',
+    analysis:
+      'One of the biggest compliance concerns for Indian MSMEs has been Section 16(2)(c), where a genuine buyer who already paid the invoice amount and GST to a vendor could face ITC reversal demands if the vendor later failed to deposit tax with the government. The proposed Section 16A framework separates genuine commercial transactions supported by valid tax invoices, e-way bills, and bank payments from shell-company fake billing rings, giving compliant small businesses far greater certainty.',
     keyPoints: [
-      'Proposes introducing Section 16A to isolate fake-invoice networks specifically.',
-      'Refines Section 16(2)(c) conditions while preserving genuine tax payment verification.',
-      'Designed to cut prolonged ITC litigation for compliant MSMEs.',
+      'Proposes introducing Section 16A to isolate and penalize fake-invoice networks directly.',
+      'Refines Section 16(2)(c) conditions to protect buyers with genuine payment & goods trail.',
+      'Designed to cut prolonged ITC litigation and blocked working capital for compliant MSMEs.',
     ],
     sourceName: 'CBIC Updates',
     sourceUrl: 'https://www.cbic.gov.in',
@@ -103,19 +109,76 @@ const GST_NEWS_ITEMS: GstNewsArticle[] = [
     title: 'Metro Rail Added to E-Way Bill Transport Modes & Unified CBIC Tax Portal Launched',
     summary:
       'GSTN integrated Metro Rail as an official mode of transport on the E-Way Bill system, while CBIC launched an upgraded unified tax information portal and table-wise GSTR-9 / GSTR-9C annual return guides.',
+    analysis:
+      'Whenever consignment value exceeds ₹50,000 for inter-state (or notified intra-state) movement of goods, generating an E-Way Bill with accurate invoice number, HSN code, and transport mode is mandatory. Adding Metro Rail reflects growing urban courier and parcel cargo usage across Bengaluru, Delhi NCR, and Mumbai, while the unified CBIC portal consolidates GST acts, CGST rules, rate notifications, and circulars in one searchable location.',
     keyPoints: [
       'Urban logistics operators can now select Metro Rail directly while generating E-Way Bills.',
-      'Unified CBIC portal centralizes GST rules, circulars, forms, and notifications.',
+      'Unified CBIC portal centralizes GST rules, circulars, forms, and HSN rate notifications.',
       'Updated GSTR-9 & GSTR-9C instructions clarify annual return table reporting.',
     ],
     sourceName: 'CBIC & GSTN',
     sourceUrl: 'https://www.cbic.gov.in',
   },
+  {
+    id: 'hsn-table12-gstr1-validation',
+    category: 'portal',
+    categoryLabel: 'GST Portal & Returns',
+    publishedLabel: 'Mandatory Compliance',
+    reference: 'GSTR-1 Table 12 · B2B & B2C Split',
+    title: 'Strict HSN Summary Reporting in GSTR-1 Table 12 (Separate B2B & B2C Rows)',
+    summary:
+      'GSTN enforced Phase-III validation in GSTR-1 Table 12, requiring taxpayers to select HSN codes from the portal dropdown and bifurcate B2B and B2C HSN summaries separately.',
+    analysis:
+      'Taxpayers can no longer type free-text descriptions without valid HSN codes in GSTR-1 Table 12. Every invoice you issue should therefore carry accurate 4-digit (turnover up to ₹5 Crore) or 6-digit (turnover above ₹5 Crore) HSN/SAC codes per item row. Having an automatic HSN/SAC Tax Summary table at the bottom of each GST Tax Invoice PDF makes monthly GSTR-1 filing dramatically faster and eliminates mismatch errors.',
+    keyPoints: [
+      'Table 12 of GSTR-1 is split into separate B2B supplies and B2C supplies tabs.',
+      'Validates taxable value and tax breakup against main invoice tables before filing.',
+      'Accurate HSN/SAC codes on daily bills prevent last-minute return filing delays.',
+    ],
+    sourceName: 'GSTN Return Advisory',
+    sourceUrl: 'https://www.gst.gov.in',
+  },
+  {
+    id: 'invoice-series-new-financial-year',
+    category: 'council',
+    categoryLabel: 'GST Council & CBIC',
+    publishedLabel: 'Annual Rule 46 Reminder',
+    reference: 'Rule 46(b) · CGST Rules, 2017',
+    title: 'Why Businesses Must Start a Fresh Sequential Invoice Series Every Financial Year',
+    summary:
+      'Under Rule 46(b) of the CGST Rules, GST-registered businesses must maintain a unique, consecutive invoice numbering series for each financial year (April 1 to March 31).',
+    analysis:
+      'Reusing old invoice numbers across two different financial years—or leaving unexplained gaps—often triggers automated scrutiny flags during GSTR-1 matching and GST audits. Best practice is to embed the financial year inside your prefix (for example INV/26-27/001 or INV-2026-001), keep the total string under 16 characters, and separate regular Tax Invoices from Non-GST Bills of Supply and Commercial Quotations.',
+    keyPoints: [
+      'Maximum allowed invoice number length under GST rules is 16 characters.',
+      'Permitted characters are alphabets, numerals, hyphen (-), and slash (/).',
+      'Separate serial sequences can be maintained for different branches or document types.',
+    ],
+    sourceName: 'CBIC CGST Rules',
+    sourceUrl: 'https://www.cbic.gov.in',
+  },
+  {
+    id: 'b2b-gstin-place-of-supply-checks',
+    category: 'einvoice',
+    categoryLabel: 'E-Invoicing & Billing',
+    publishedLabel: 'Compliance Guide',
+    reference: 'IGST Act Section 10 & 12',
+    title: 'Avoiding Common Place of Supply Errors Between CGST+SGST and IGST',
+    summary:
+      'Charging CGST + SGST when IGST was applicable (or vice versa) is one of the most frequent GST billing mistakes—potentially blocking a customer’s Input Tax Credit.',
+    analysis:
+      'Even if a buyer asks you to bill a branch in another state, Place of Supply for goods generally follows where the movement of goods terminates for delivery, while services usually follow the registered location of the recipient (with exceptions like immovable property or hotel/restaurant services). Checking the 2-digit State Code on both seller and buyer GSTINs before exporting your Tax Invoice PDF prevents costly credit notes and Section 77 refund claims.',
+    keyPoints: [
+      'Same 2-digit state code between supplier and Place of Supply = CGST + SGST (50/50 split).',
+      'Different state codes between supplier and Place of Supply = 100% IGST.',
+      'Wrong tax head cannot simply be adjusted—it requires fresh payment and refund claims.',
+    ],
+    sourceName: 'CBIC IGST Act',
+    sourceUrl: 'https://www.cbic.gov.in',
+  },
 ];
 
 export function GstNewsView({
-  inlineCreative,
-  onOpenAdvertiseModal,
   onOpenCalculator,
   onOpenGenerator,
 }: GstNewsViewProps) {
@@ -128,17 +191,17 @@ export function GstNewsView({
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <header className="bg-indigo-50/80 border border-indigo-200 rounded-lg p-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <header className="bg-indigo-50/80 border border-indigo-200 rounded-lg p-5 sm:p-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold text-indigo-700 uppercase tracking-wider">
             <Newspaper className="w-3.5 h-3.5" />
             <span>India GST Updates &amp; CBIC Circulars</span>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">
-            Latest GST News &amp; GST Portal Updates in India
+            Latest GST News, CBIC Notifications &amp; Billing Guides in India
           </h1>
-          <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
-            Stay updated with recent GST Council decisions, CBIC notifications, Invoice Management System (IMS) changes, e-invoicing mandates, and E-Way Bill rules.
+          <p className="text-sm text-slate-700 mt-1.5 max-w-2xl leading-relaxed">
+            Stay informed with practical coverage of GST Council decisions, CBIC circulars, Invoice Management System (IMS) reconciliation, HSN Table 12 rules, e-invoicing mandates, and Place of Supply compliance for Indian small businesses.
           </p>
         </div>
 
@@ -164,7 +227,7 @@ export function GstNewsView({
       <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg w-fit max-w-full overflow-x-auto">
         {(
           [
-            { id: 'all', label: 'All GST News' },
+            { id: 'all', label: 'All GST Articles' },
             { id: 'council', label: 'GST Council & CBIC' },
             { id: 'einvoice', label: 'E-Invoicing & E-Way' },
             { id: 'portal', label: 'GST Portal & Returns' },
@@ -185,16 +248,16 @@ export function GstNewsView({
         ))}
       </div>
 
-      {/* News Grid */}
+      {/* Rich Multi-Paragraph News Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {filteredNews.map((article) => (
           <article
             key={article.id}
-            className="bg-sky-50/45 border border-sky-200 rounded-lg p-5 flex flex-col justify-between gap-4"
+            className="bg-sky-50/45 border border-sky-200 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4"
           >
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                <span className="font-semibold text-slate-700 uppercase tracking-wide">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                <span className="font-semibold text-indigo-800 uppercase tracking-wide">
                   {article.categoryLabel}
                 </span>
                 <span className="inline-flex items-center gap-1 font-mono-num">
@@ -203,7 +266,7 @@ export function GstNewsView({
                 </span>
               </div>
 
-              <h2 className="font-display text-base font-bold text-slate-900 leading-snug">
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 leading-snug">
                 {article.title}
               </h2>
 
@@ -211,12 +274,18 @@ export function GstNewsView({
                 Ref: {article.reference}
               </div>
 
-              <p className="text-xs text-slate-600 leading-relaxed">{article.summary}</p>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                {article.summary}
+              </p>
+
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {article.analysis}
+              </p>
 
               <ul className="space-y-1.5 pt-1">
                 {article.keyPoints.map((point, idx) => (
                   <li key={idx} className="text-xs text-slate-700 flex items-start gap-2">
-                    <span className="text-slate-400 font-bold leading-5" aria-hidden="true">
+                    <span className="text-indigo-500 font-bold leading-5" aria-hidden="true">
                       •
                     </span>
                     <span className="leading-relaxed">{point}</span>
@@ -225,15 +294,15 @@ export function GstNewsView({
               </ul>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
-              <span className="text-slate-500">Official Portal: {article.sourceName}</span>
+            <div className="pt-3 border-t border-sky-200/80 flex items-center justify-between gap-3 text-xs">
+              <span className="text-slate-600">Reference: {article.sourceName}</span>
               <a
                 href={article.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:underline underline-offset-4 whitespace-nowrap"
+                className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline underline-offset-4 whitespace-nowrap"
               >
-                <span>Visit Portal</span>
+                <span>Visit Official Portal</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -241,11 +310,7 @@ export function GstNewsView({
         ))}
       </div>
 
-      <AdSlot
-        placementId="inline-banner"
-        creative={inlineCreative}
-        onOpenAdvertiseModal={onOpenAdvertiseModal}
-      />
+      <AdSlot placementId="inline-banner" />
     </div>
   );
 }

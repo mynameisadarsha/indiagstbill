@@ -24,6 +24,8 @@ export interface SeoPageConfig {
   steps: Array<{ step: string; title: string; detail: string }>;
   checklistTitle: string;
   checklist: string[];
+  guideTitle: string;
+  guideParagraphs: string[];
   faqs: Array<{ question: string; answer: string }>;
 }
 
@@ -79,6 +81,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'Recipient name, billing address, GSTIN (for B2B), and Place of Supply state.',
       'Item description, HSN/SAC code, taxable value, and CGST/SGST/IGST breakup.',
       'Total invoice value in figures and Indian Rupees in words.',
+    ],
+    guideTitle: 'How a Compliant Free GST Bill Protects Your Input Tax Credit & Cash Flow',
+    guideParagraphs: [
+      'Every time a registered Indian business sells goods or services to another GST-registered buyer, the buyer relies on your Tax Invoice to claim Input Tax Credit (ITC) in Form GSTR-2B and reconcile entries inside the GST Portal Invoice Management System (IMS). Missing a Place of Supply state code, transposing a digit in a 15-character GSTIN, or leaving out HSN codes can delay vendor payments by weeks.',
+      'India GST Bill eliminates manual spreadsheet errors by calculating taxable amounts after item-level and overall discounts, automatically splitting tax into equal CGST and SGST percentages for intra-state sales or IGST for inter-state supplies, and generating a dedicated HSN/SAC tax summary table ready for your monthly GSTR-1 Table 12 return.',
     ],
     faqs: [
       {
@@ -149,6 +156,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'Supports all official Indian GST slabs: 0%, 3%, 5%, 12%, 18%, and 28%.',
       'Clean UPI ID and NEFT/IMPS bank details block for faster customer payments.',
     ],
+    guideTitle: 'Why INR-Native State Code & GSTIN Validation Matters Across All 37 Indian States',
+    guideParagraphs: [
+      'Unlike global invoice templates built around USD or European VAT, Indian GST billing follows strict state-code rules. The first two digits of every Indian GSTIN represent the state or union territory—such as 07 for Delhi, 27 for Maharashtra, 29 for Karnataka, and 33 for Tamil Nadu—and the next ten characters embed the business PAN.',
+      'Our India-first generator checks GSTIN formatting in real time, extracts your PAN automatically, formats all rupee totals using the Indian numbering system (Lakhs and Crores), and converts final payable amounts into clear Rupees and Paise in words so accountants and auditors can verify every line immediately.',
+    ],
     faqs: [
       {
         question: 'Does the GST invoice generator support all Indian states?',
@@ -217,6 +229,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'Upload company logo and authorized signature image directly from your device.',
       'Duplicate or reorder line items quickly for multi-item orders.',
       'Print directly from browser or download a clean A4 PDF file.',
+    ],
+    guideTitle: 'Switching Smoothly Between Tax Invoices, Retail Bills & Quotations Online',
+    guideParagraphs: [
+      'Indian traders and service agencies rarely issue just one type of document. You might send a commercial Quotation to win a client order, issue a GST Tax Invoice upon delivery, or prepare a Normal non-GST Bill for an exempt supply or cash counter receipt.',
+      'With our online GST bill maker, you can toggle between GST Bill, Normal Bill, and Quotation modes inside one workspace, save bills locally in your browser under Saved Bills, and convert an approved quotation directly into a GST Tax Invoice without retyping customer addresses or item descriptions.',
     ],
     faqs: [
       {
@@ -287,6 +304,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'Accurate "Rs." formatting and Indian amount-in-words line for accounting clarity.',
       'No third-party brand logos or promotional watermarks stamped on your invoice.',
     ],
+    guideTitle: 'Why Clean Vector A4 PDFs Outperform Screenshot or Word Invoice Templates',
+    guideParagraphs: [
+      'Many small businesses start with Word documents or mobile screenshot apps that produce blurry text, misaligned columns, or awkwardly split pages when printing a 15-item order. Blurred GSTIN digits or clipped HSN summaries create friction for your buyer’s accounts team.',
+      'Our PDF generator builds crisp vector A4 sheets (210 × 297 mm) with structured borders, right-aligned tabular numerals, automatic multi-page headers and page numbers, embedded PNG/JPEG company logos and signatures, and zero promotional watermarks.',
+    ],
     faqs: [
       {
         question: 'What paper size are the exported PDFs formatted for?',
@@ -355,6 +377,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'Ideal for quick counter billing, shared office PCs, and urgent client quotes.',
       'Full control over your sensitive pricing and buyer data.',
       'Instant access to GST Calculator and latest GST News without signing in.',
+    ],
+    guideTitle: 'Browser-Only Privacy: Keep Client GSTINs & Pricing Off Third-Party Clouds',
+    guideParagraphs: [
+      'Traditional cloud billing apps ask for your phone number, email OTP, and business PAN before letting you preview a single bill—often followed by daily sales calls or sudden paywalls after your first five invoices.',
+      'Because India GST Bill performs every tax calculation and PDF export locally inside your browser, your client lists, wholesale margins, bank account numbers, and invoice drafts stay strictly on your own device unless you choose to clear your browser storage.',
     ],
     faqs: [
       {
@@ -425,6 +452,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'Interior studios, repair technicians, and service contractors.',
       'Startups and MSMEs looking to cut recurring accounting software expenses.',
     ],
+    guideTitle: 'Practical Invoicing Tips for Indian Freelancers, Retail Shops & Growing MSMEs',
+    guideParagraphs: [
+      'For Indian small businesses—especially solo consultants, shopkeepers, and early-stage agencies—recurring software subscriptions add unnecessary overhead when you only generate 10 to 50 invoices a month. Yet handing out plain handwritten slips or unformatted spreadsheets makes your business look informal to corporate clients.',
+      'Include clear NEFT/IMPS bank details and your business UPI ID on every invoice, use sequential financial-year invoice numbers (such as INV/26-27/001), and send a structured Quotation before starting custom projects so scope, validity dates, and applicable GST slabs are agreed upfront.',
+    ],
     faqs: [
       {
         question: 'Can small non-GST businesses use this tool?',
@@ -493,6 +525,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'Normal Bill & Quotation PDF Maker with 3 visual styles.',
       'Exclusive & Inclusive Indian GST Calculator with Cess and Slab Comparison.',
       'Curated Indian GST News covering CBIC notifications and GSTN updates.',
+    ],
+    guideTitle: 'One Unified Toolkit: Calculate Tax, Check GST Updates & Issue Invoices Together',
+    guideParagraphs: [
+      'Before raising a GST bill, business owners frequently need to reverse-calculate taxable value from a GST-inclusive MRP or double-check whether a customer falls under intra-state CGST + SGST or inter-state IGST. Switching between multiple websites slows down daily counter billing.',
+      'By combining an Indian GST Calculator (with 0%–28% slab comparisons and Cess support), a full GST Invoicing Compliance Guide, up-to-date CBIC & GSTN news briefs, and a browser-based Saved Bills library, India GST Bill gives you a complete daily billing workflow at zero cost.',
     ],
     faqs: [
       {
