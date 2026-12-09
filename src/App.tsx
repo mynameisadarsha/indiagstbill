@@ -62,6 +62,7 @@ const VIEW_PATHS: Record<WorkspaceView, string> = {
   'common-gst-return-filing-mistakes': '/common-gst-return-filing-mistakes',
   'what-is-cgst-sgst-igst-india': '/what-is-cgst-sgst-igst-india',
   'how-gst-tax-is-distributed-state-central': '/how-gst-tax-is-distributed-state-central',
+  'what-is-itc-input-tax-credit-rules-india': '/what-is-itc-input-tax-credit-rules-india',
 };
 
 function resolveViewFromPath(pathname: string): WorkspaceView {
@@ -175,6 +176,7 @@ export default function App() {
       el.content = value;
     };
 
+    setMeta('meta[name="robots"]', 'name', 'robots', activeView === 'saved' ? 'noindex, follow' : 'index, follow');
     setMeta('meta[name="description"]', 'name', 'description', meta.description);
     setMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);

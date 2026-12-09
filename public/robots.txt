@@ -3,3 +3,6 @@ Allow: /
 
 User-agent: Mediapartners-Google
 Allow: /
+
+Sitemap: https://www.buzyindia.com/sitemap.xml
+

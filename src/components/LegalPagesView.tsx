@@ -144,7 +144,7 @@ export function LegalPagesView({
               Privacy Policy — India GST Bill (BuzyIndia)
             </h1>
             <p className="text-xs text-slate-500 font-mono-num">
-              Last Updated: November 29, 2026
+              Last Updated: December 8, 2026
             </p>
           </header>
 
@@ -163,7 +163,7 @@ export function LegalPagesView({
                 2. Google AdSense &amp; Advertising Cookies
               </h2>
               <p>
-                To keep this GST bill generator completely free for users, we partner with Google AdSense and direct sponsors to display advertisements.
+                To keep this GST bill generator and educational library completely free for users, we use Google AdSense to display advertisements on content-rich pages.
               </p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>
@@ -210,7 +210,7 @@ export function LegalPagesView({
                 4. External Links
               </h2>
               <p>
-                Our GST News section and sponsor banners may link to external websites (such as official CBIC / GSTN portals or sponsor sites). BuzyIndia is not responsible for the privacy practices or content of external websites.
+                Our GST News, GST Knowledge Guides, and advertisements may link to external websites (such as official CBIC / GSTN portals). BuzyIndia is not responsible for the privacy practices or content of external websites.
               </p>
             </section>
 
@@ -246,7 +246,7 @@ export function LegalPagesView({
               Terms &amp; Conditions — India GST Bill (BuzyIndia)
             </h1>
             <p className="text-xs text-slate-500 font-mono-num">
-              Last Updated: November 29, 2026
+              Last Updated: December 8, 2026
             </p>
           </header>
 
@@ -292,7 +292,7 @@ export function LegalPagesView({
                 4. Advertisements &amp; Third-Party Content
               </h2>
               <p>
-                India GST Bill displays advertisements served through Google AdSense and direct business sponsors. BuzyIndia does not endorse third-party advertised products or services and is not responsible for transactions entered into with third-party advertisers.
+                India GST Bill displays advertisements served through Google AdSense. BuzyIndia does not endorse third-party advertised products or services and is not responsible for transactions entered into with third-party advertisers.
               </p>
             </section>
 

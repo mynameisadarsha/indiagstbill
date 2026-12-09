@@ -28,7 +28,7 @@ export function GstKnowledgePageView({
       >
         <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 px-1">
           <BookOpen className="w-3.5 h-3.5 text-indigo-700" />
-          <span>GST Knowledge Center — All 8 India GST Guides</span>
+          <span>GST Knowledge Center — All {GST_KNOWLEDGE_PAGES.length} India GST Guides</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {GST_KNOWLEDGE_PAGES.map((item) => {

@@ -6,7 +6,8 @@ export type GstKnowledgeSlug =
   | 'gst-return-types-gstr1-gstr1a-gstr2a-gstr2b-gstr3b'
   | 'common-gst-return-filing-mistakes'
   | 'what-is-cgst-sgst-igst-india'
-  | 'how-gst-tax-is-distributed-state-central';
+  | 'how-gst-tax-is-distributed-state-central'
+  | 'what-is-itc-input-tax-credit-rules-india';
 
 export interface KnowledgeTable {
   headers: string[];
@@ -614,6 +615,111 @@ export const GST_KNOWLEDGE_PAGES: GstKnowledgePage[] = [
         question: 'Why is entering the right Place of Supply state code on every invoice so important?',
         answer:
           'Because GSTN relies directly on the Place of Supply state code reported in GSTR-1 and GSTR-3B to apportion IGST revenues accurately to the correct state treasury.',
+      },
+    ],
+  },
+  {
+    slug: 'what-is-itc-input-tax-credit-rules-india',
+    path: '/what-is-itc-input-tax-credit-rules-india',
+    navLabel: 'What is ITC, Rules & State-Central Split',
+    shortLabel: '9. Input Tax Credit (ITC)',
+    metaTitle: 'What is ITC in GST? Eligibility, Rules & State vs Central Tax Flow',
+    metaDescription:
+      'Learn what Input Tax Credit (ITC) is in Indian GST, who can claim it, Section 16 & 17(5) rules, 180-day rule, and how tax moves between State & Central governments when ITC is claimed.',
+    kicker: 'Input Tax Credit · Section 16, 17 & IGST Settlement',
+    h1: 'What Is Input Tax Credit (ITC), Who Can Claim It, Rules & State vs Central Tax Settlement',
+    subtitle:
+      'Understand how Input Tax Credit removes tax-on-tax for registered businesses, the statutory rules you must pass before claiming it, and exactly where the money flows between State and Central governments when ITC is used.',
+    readTime: '8 min read',
+    sections: [
+      {
+        heading: 'What Is Input Tax Credit (ITC) in Indian GST?',
+        paragraphs: [
+          'Input Tax Credit (ITC) means reducing the GST you already paid on business purchases (inputs, capital goods, and input services) from the GST you collect on your sales. Without ITC, tax would pile onto tax at every stage from manufacturer to wholesaler to retailer—a problem known as the cascading effect.',
+          'For example, suppose a trader buys stock for ₹10,000 + ₹1,800 GST (18%) and sells it to a customer for ₹15,000 + ₹2,700 GST (18%). Instead of paying the full ₹2,700 collected from the buyer, the trader claims ₹1,800 ITC in their Electronic Credit Ledger and pays only the net ₹900 (tax on their ₹5,000 value addition) in cash.',
+        ],
+      },
+      {
+        heading: 'Who Can Claim ITC — and Who Cannot?',
+        paragraphs: [
+          'Eligibility to claim Input Tax Credit depends on your GST registration category and how the purchased goods or services are used:',
+        ],
+        table: {
+          headers: ['Taxpayer / Situation', 'Can Claim ITC?', 'Explanation under GST Law'],
+          rows: [
+            ['Regular Registered Taxpayer (including Rule 14A)', 'Yes', 'Can claim ITC on taxable business purchases used for making taxable or zero-rated (export/SEZ) supplies.'],
+            ['Input Service Distributor (ISD)', 'Yes (Distributes)', 'Head offices distribute common service ITC across branch GSTINs (mandatory ISD mechanism from April 1, 2025).'],
+            ['Composition Scheme Dealer (Section 10)', 'No', 'Pays a low flat turnover tax (1%, 5%, or 6%) and is legally barred from claiming ITC or issuing GST Tax Invoices.'],
+            ['Unregistered Business / End Consumer', 'No', 'Final consumers and unregistered entities bear GST as a cost and cannot pass on or claim credit.'],
+            ['Exempt / Personal Use Supplies (Section 17(1)–(2))', 'No (Proportionate Reversal)', 'Purchases used for personal consumption or exclusively for exempt/non-taxable goods or services are ineligible.'],
+          ],
+        },
+      },
+      {
+        heading: 'Core Rules & Conditions to Claim ITC (Section 16, Rule 36 & Section 17(5))',
+        paragraphs: [
+          'Under Section 16 of the CGST Act, 2017, having a paper bill alone is not enough. All six statutory conditions must be satisfied before claiming ITC in Form GSTR-3B:',
+        ],
+        bullets: [
+          '1. Valid Tax Invoice / Debit Note / Bill of Entry: You must possess a compliant tax invoice carrying the supplier’s GSTIN, your GSTIN, HSN/SAC code, taxable value, and tax split.',
+          '2. GSTR-2B & IMS Match (Section 16(2)(aa)): Your supplier must report the invoice in GSTR-1/IFF/GSTR-1A so it reflects in your static Form GSTR-2B (and is accepted, not rejected, in the Invoice Management System).',
+          '3. Actual Receipt of Goods or Services: You must have actually received the goods or services (including "Bill-to Ship-to" third-party delivery on your instruction).',
+          '4. Supplier Tax Payment (Section 16(2)(c)): The supplier must actually file GSTR-3B and deposit the tax with the government.',
+          '5. 180-Day Vendor Payment Rule (Rule 37): You must pay the supplier the full invoice value + GST within 180 days from the invoice date. If unpaid after 180 days, you must reverse the ITC with interest—and can re-claim it later once paid.',
+          '6. Statutory Time Limit (Section 16(4)): ITC for any financial year must be claimed before November 30 of the following financial year (or before filing the Annual Return GSTR-9, whichever is earlier).',
+          '7. Blocked Credits (Section 17(5)): Even with a valid invoice, ITC is strictly blocked on motor vehicles up to 13 seats (unless for resale/passenger transport/driving school), food & beverages, outdoor catering, club memberships, health/beauty services, free samples, lost/stolen/destroyed goods, and works-contract construction of immovable property on own account.',
+        ],
+        callout: {
+          title: 'Rule 86B (1% Cash Payment Restriction for Large Taxpayers)',
+          body: 'If your taxable supply value in a month exceeds ₹50 Lakh (excluding exempt and zero-rated supplies), Rule 86B allows using Electronic Credit Ledger ITC for up to 99% of output tax liability—at least 1% must be paid in cash, subject to exemptions like high income-tax payers or prior GST refund recipients.',
+        },
+      },
+      {
+        heading: 'When ITC Is Claimed, Does the Tax Go to the State or Central Government?',
+        paragraphs: [
+          'This is one of the most common points of confusion in GST. When you claim ITC in GSTR-3B, no cash moves back to you from the government—instead, you use tax already paid by your supplier to reduce the net cash you deposit on your own sales. Behind the scenes, the Central Government, State Governments, RBI, and GSTN run an automatic monthly clearing settlement so the final tax always ends up 50% with the Centre and 50% with the final consuming State:',
+        ],
+        bullets: [
+          'Case 1 — Same-State Purchase & Same-State Sale (CGST+SGST ITC used for CGST+SGST): Your supplier paid 50% CGST to the Centre and 50% SGST to your State. When you offset CGST against CGST and SGST against SGST and pay net cash on your profit margin, 50% stays with the Central Government and 50% stays with your State Government automatically.',
+          'Case 2 — Inter-State Purchase Used for Same-State Sale (IGST ITC used for CGST & SGST): Your out-of-state supplier paid 100% IGST to the Central IGST Pool. When you use that IGST credit to pay your State SGST, your State collects less direct cash from you—so the Central Government transfers that exact SGST portion from the Central IGST Pool to your State Treasury during monthly settlement.',
+          'Case 3 — Same-State Purchase Used for Inter-State Sale (CGST+SGST ITC used for IGST): Your local supplier paid SGST to your origin State. When you sell to a customer in another State and use that SGST credit to pay IGST, your origin State Treasury transfers that SGST amount to the Central IGST Pool, and the Centre forwards 50% of the final IGST to the buyer’s consuming State!',
+        ],
+      },
+      {
+        heading: 'Example: Tracing State vs Central Money Across a Two-Step Sale',
+        paragraphs: [
+          'Suppose a wholesaler in Maharashtra (27) sells goods worth ₹10,000 + ₹1,800 IGST (18%) to a retailer in Karnataka (29), and the retailer sells them inside Karnataka for ₹15,000 + ₹1,350 CGST + ₹1,350 SGST (₹2,700 total GST):',
+        ],
+        table: {
+          headers: ['Transaction / Step', 'Cash Deposited', 'ITC Claimed', 'Final Revenue After GSTN Clearing'],
+          rows: [
+            ['1. Maharashtra Supplier sells to Karnataka Retailer', '₹1,800 IGST paid into Central IGST Pool', '—', 'Temporarily held by Centre (₹0 goes to Maharashtra)'],
+            ['2. Karnataka Retailer sells locally (₹1,350 CGST + ₹1,350 SGST)', '₹0 CGST + ₹900 SGST cash paid by retailer (after using ₹1,800 IGST ITC: ₹1,350 -> CGST, ₹450 -> SGST)', '₹1,800 IGST ITC claimed in GSTR-3B', 'Karnataka gets ₹900 directly in cash + ₹450 transferred by Centre from IGST pool = ₹1,350 (50% State Share). Centre keeps remaining ₹1,350 from IGST pool (50% Central Share).'],
+            ['Final Net Result on ₹15,000 Sale', '₹2,700 total GST collected from end consumer', '₹1,800 fully credited without cascading', '₹1,350 to Central Govt · ₹1,350 to Karnataka Govt · ₹0 to origin State (Maharashtra)'],
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I use CGST credit to pay SGST tax or vice versa?',
+        answer:
+          'No. Section 49(5) strictly prohibits direct cross-utilization between CGST and SGST because CGST belongs to the Central treasury and SGST belongs to the State treasury. Only IGST credit can be used to offset both CGST and SGST.',
+      },
+      {
+        question: 'If a supplier fails to file GSTR-1 or GSTR-3B, can I still claim ITC?',
+        answer:
+          'No. Under Section 16(2)(aa) and 16(2)(c), the invoice must appear in your auto-drafted Form GSTR-2B (and accepted in IMS) and the supplier must actually remit the tax to the government.',
+      },
+      {
+        question: 'Does claiming ITC mean the government loses tax or sends money back to my bank?',
+        answer:
+          'No. Your supplier already paid that tax when selling to you; claiming ITC simply credits it against your output tax so tax is paid once on each rupee of value added, with GSTN settling the 50/50 split between Centre and the consuming State.',
+      },
+      {
+        question: 'What happens if I fail to pay my supplier within 180 days?',
+        answer:
+          'Under Rule 37, you must reverse the previously claimed ITC along with applicable interest in GSTR-3B. Once you later pay the vendor, you become eligible to re-claim that ITC again without any Section 16(4) time-bar restriction.',
       },
     ],
   },
