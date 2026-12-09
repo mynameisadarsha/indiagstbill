@@ -1,7 +1,13 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { BillingDocument } from '../types/billing';
-import { amountToWords, calculateDocumentTotals, formatMoney } from './calculations';
+import {
+  amountToWords,
+  calculateDocumentTotals,
+  formatDisplayDate,
+  formatMoney,
+  getPdfFilename,
+} from './calculations';
 import { getStateName } from '../data/indianStates';
 
 type Rgb = [number, number, number];
@@ -37,7 +43,7 @@ function detectImageFormat(dataUrl: string): 'PNG' | 'JPEG' | 'WEBP' {
   return 'JPEG';
 }
 
-export function generateDocumentPdf(billingDoc: BillingDocument): void {
+export function generateDocumentPdf(billingDoc: BillingDocument): string {
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const totals = calculateDocumentTotals(billingDoc);
   const pageWidth = pdf.internal.pageSize.getWidth();
@@ -269,8 +275,8 @@ export function generateDocumentPdf(billingDoc: BillingDocument): void {
   let rightY = startInfoY;
   const metaRows: Array<[string, string]> = [
     [billingDoc.type === 'quotation' ? 'Quote No.' : billingDoc.type === 'gst' ? 'Invoice No.' : 'Bill No.', billingDoc.docNumber || '—'],
-    ['Issue Date', billingDoc.issueDate || '—'],
-    [billingDoc.type === 'quotation' ? 'Valid Until' : 'Due Date', billingDoc.dueDate || '—'],
+    ['Issue Date', formatDisplayDate(billingDoc.issueDate)],
+    [billingDoc.type === 'quotation' ? 'Valid Until' : 'Due Date', formatDisplayDate(billingDoc.dueDate)],
   ];
   if (billingDoc.referenceNo) {
     metaRows.push(['Reference / PO', billingDoc.referenceNo]);
@@ -646,6 +652,7 @@ export function generateDocumentPdf(billingDoc: BillingDocument): void {
     });
   }
 
-  const safeDocNo = (billingDoc.docNumber || billingDoc.type).replace(/[^a-zA-Z0-9_-]/g, '_');
-  pdf.save(`${safeDocNo}.pdf`);
+  const filename = getPdfFilename(billingDoc);
+  pdf.save(filename);
+  return filename;
 }

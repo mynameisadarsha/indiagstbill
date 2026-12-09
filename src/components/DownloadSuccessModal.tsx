@@ -2,14 +2,14 @@ import { CheckCircle2, Save, X } from 'lucide-react';
 
 interface DownloadSuccessModalProps {
   isOpen: boolean;
-  docNumber: string;
+  filename: string;
   onSaveBill: () => void;
   onClose: () => void;
 }
 
 export function DownloadSuccessModal({
   isOpen,
-  docNumber,
+  filename,
   onSaveBill,
   onClose,
 }: DownloadSuccessModalProps) {
@@ -30,8 +30,8 @@ export function DownloadSuccessModal({
               <h2 id="download-ready-title" className="font-display text-base font-bold text-slate-900">
                 PDF Downloaded
               </h2>
-              <p className="text-xs text-slate-600 mt-1 font-mono-num">
-                {(docNumber || 'document').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf has been saved to your device.
+              <p className="text-xs text-slate-600 mt-1 font-mono-num break-all">
+                {filename} has been saved to your device.
               </p>
             </div>
           </div>

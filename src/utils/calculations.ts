@@ -28,6 +28,59 @@ export function formatMoney(amount: number, currency: CurrencyCode = 'INR', forP
   return `${prefix}${forPdf ? meta.pdfSymbol : meta.symbol}${formatted}`;
 }
 
+const MONTH_SHORT_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
+
+export function formatDisplayDate(dateStr?: string): string {
+  const raw = (dateStr || '').trim();
+  if (!raw) return '—';
+
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (isoMatch) {
+    const [, year, month, day] = isoMatch;
+    const monthIndex = Number(month) - 1;
+    if (monthIndex >= 0 && monthIndex < 12) {
+      return `${day.padStart(2, '0')} ${MONTH_SHORT_NAMES[monthIndex]} ${year}`;
+    }
+  }
+
+  const parsed = new Date(raw);
+  if (!Number.isNaN(parsed.getTime())) {
+    const day = String(parsed.getDate()).padStart(2, '0');
+    const monthName = MONTH_SHORT_NAMES[parsed.getMonth()];
+    const year = parsed.getFullYear();
+    return `${day} ${monthName} ${year}`;
+  }
+
+  return raw;
+}
+
+export function getPdfFilename(doc: Pick<BillingDocument, 'docNumber' | 'type' | 'issueDate'>): string {
+  const safeDocNo = (doc.docNumber || doc.type || 'document')
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]/g, '_');
+  const formattedDate = formatDisplayDate(doc.issueDate);
+  const fallbackNow = new Date();
+  const datePart =
+    formattedDate !== '—'
+      ? formattedDate
+      : `${String(fallbackNow.getDate()).padStart(2, '0')} ${MONTH_SHORT_NAMES[fallbackNow.getMonth()]} ${fallbackNow.getFullYear()}`;
+  const safeDate = datePart.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9_-]/g, '');
+  return `${safeDocNo}_${safeDate}.pdf`;
+}
+
 export function calculateDocumentTotals(doc: BillingDocument): DocumentTotals {
   const isGstActive =
     doc.type === 'gst' || (doc.type === 'quotation' && doc.includeGstOnQuotation);

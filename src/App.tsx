@@ -85,7 +85,7 @@ export default function App() {
     return createBlankDocument('gst');
   });
   const [savedDocs, setSavedDocs] = useState<BillingDocument[]>(() => loadSavedDocuments());
-  const [downloadModalDocNo, setDownloadModalDocNo] = useState<string | null>(null);
+  const [downloadModalFilename, setDownloadModalFilename] = useState<string | null>(null);
 
   useEffect(() => {
     saveActiveDraft(activeDoc);
@@ -287,8 +287,8 @@ export default function App() {
   };
 
   const handleDownloadPdf = (docToExport: BillingDocument = activeDoc) => {
-    generateDocumentPdf({ ...docToExport, currency: 'INR' });
-    setDownloadModalDocNo(docToExport.docNumber || docToExport.type);
+    const filename = generateDocumentPdf({ ...docToExport, currency: 'INR' });
+    setDownloadModalFilename(filename);
     window.gtag?.('event', 'download_pdf', {
       document_type: docToExport.type,
       document_number: docToExport.docNumber || 'draft',
@@ -587,10 +587,10 @@ export default function App() {
       </footer>
 
       <DownloadSuccessModal
-        isOpen={downloadModalDocNo !== null}
-        docNumber={downloadModalDocNo || ''}
+        isOpen={downloadModalFilename !== null}
+        filename={downloadModalFilename || ''}
         onSaveBill={() => handleSaveDocument(activeDoc)}
-        onClose={() => setDownloadModalDocNo(null)}
+        onClose={() => setDownloadModalFilename(null)}
       />
     </div>
   );

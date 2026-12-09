@@ -1,7 +1,13 @@
 import { Download, Printer, ZoomIn, ZoomOut } from 'lucide-react';
 import { useState } from 'react';
 import { BillingDocument, TemplateStyle } from '../types/billing';
-import { amountToWords, calculateDocumentTotals, formatMoney } from '../utils/calculations';
+import {
+  amountToWords,
+  calculateDocumentTotals,
+  formatDisplayDate,
+  formatMoney,
+  getPdfFilename,
+} from '../utils/calculations';
 import { getStateName } from '../data/indianStates';
 
 interface LivePreviewProps {
@@ -250,16 +256,16 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
                 </div>
                 <div className="flex justify-between gap-2">
                   <span className="text-slate-500">Issue Date</span>
-                  <span className="font-medium text-slate-900 font-mono-num">
-                    {doc.issueDate || '—'}
+                  <span className="font-medium text-slate-900 font-mono-num whitespace-nowrap">
+                    {formatDisplayDate(doc.issueDate)}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
                   <span className="text-slate-500">
                     {doc.type === 'quotation' ? 'Valid Until' : 'Due Date'}
                   </span>
-                  <span className="font-medium text-slate-900 font-mono-num">
-                    {doc.dueDate || '—'}
+                  <span className="font-medium text-slate-900 font-mono-num whitespace-nowrap">
+                    {formatDisplayDate(doc.dueDate)}
                   </span>
                 </div>
                 {doc.referenceNo && (
@@ -603,7 +609,7 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
       {/* Bottom Download PDF Action */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-white border border-slate-200 rounded-lg">
         <span className="text-xs text-slate-500 font-mono-num">
-          A4 PDF · {(doc.docNumber || 'draft').replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf
+          A4 PDF · {getPdfFilename(doc)}
         </span>
         <button
           type="button"

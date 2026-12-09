@@ -1,7 +1,11 @@
 import { ArrowRightLeft, Copy, Download, FileText, Search, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { BillingDocument, DocumentType } from '../types/billing';
-import { calculateDocumentTotals, formatMoney } from '../utils/calculations';
+import {
+  calculateDocumentTotals,
+  formatDisplayDate,
+  formatMoney,
+} from '../utils/calculations';
 
 interface SavedDocumentsViewProps {
   documents: BillingDocument[];
@@ -153,7 +157,7 @@ export function SavedDocumentsView({
                       ·
                     </span>
                     <span className="text-slate-500 font-mono-num">
-                      {doc.issueDate || 'No date'}
+                      {doc.issueDate ? formatDisplayDate(doc.issueDate) : 'No date'}
                     </span>
                   </div>
 
