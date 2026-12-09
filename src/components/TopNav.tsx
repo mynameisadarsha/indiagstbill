@@ -1,4 +1,5 @@
-import { Calculator, FileText, FolderOpen, Info, Newspaper } from 'lucide-react';
+import { BookOpen, Calculator, FileText, FolderOpen, Info, Newspaper } from 'lucide-react';
+import { GST_KNOWLEDGE_PAGES, GstKnowledgeSlug } from '../data/gstKnowledgePages';
 import { SeoPageSlug } from '../data/seoPages';
 
 export type WorkspaceView =
@@ -9,7 +10,8 @@ export type WorkspaceView =
   | 'about'
   | 'privacy'
   | 'terms'
-  | SeoPageSlug;
+  | SeoPageSlug
+  | GstKnowledgeSlug;
 
 interface TopNavProps {
   activeView: WorkspaceView;
@@ -32,9 +34,17 @@ export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
       icon: FolderOpen,
     },
     { id: 'calculator', label: 'GST Calculator', mobileLabel: 'GST Calc', icon: Calculator },
+    {
+      id: 'what-is-gst-india-registration-returns',
+      label: 'GST Guides',
+      mobileLabel: 'Guides',
+      icon: BookOpen,
+    },
     { id: 'news', label: 'GST News', mobileLabel: 'News', icon: Newspaper },
     { id: 'about', label: 'About', mobileLabel: 'About', icon: Info },
   ];
+
+  const isKnowledgePage = GST_KNOWLEDGE_PAGES.some((g) => g.slug === activeView);
 
   return (
     <header className="no-print sticky top-0 z-30 bg-slate-900 border-b border-slate-800">
@@ -52,6 +62,7 @@ export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
             const Icon = item.icon;
             const isActive =
               activeView === item.id ||
+              (item.id === 'what-is-gst-india-registration-returns' && isKnowledgePage) ||
               (item.id === 'about' && (activeView === 'privacy' || activeView === 'terms'));
             return (
               <button

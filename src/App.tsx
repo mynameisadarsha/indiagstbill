@@ -5,12 +5,17 @@ import { DocumentEditor } from './components/DocumentEditor';
 import { DownloadSuccessModal } from './components/DownloadSuccessModal';
 import { GstCalculatorView } from './components/GstCalculatorView';
 import { GstGuideSection } from './components/GstGuideSection';
+import { GstKnowledgePageView } from './components/GstKnowledgePageView';
 import { GstNewsView } from './components/GstNewsView';
 import { LegalPagesView } from './components/LegalPagesView';
 import { LivePreview } from './components/LivePreview';
 import { SavedDocumentsView } from './components/SavedDocumentsView';
 import { SeoLandingPageView } from './components/SeoLandingPageView';
 import { TopNav, WorkspaceView } from './components/TopNav';
+import {
+  GST_KNOWLEDGE_PAGES,
+  getGstKnowledgePageBySlug,
+} from './data/gstKnowledgePages';
 import {
   addDaysIso,
   createBlankDocument,
@@ -49,6 +54,14 @@ const VIEW_PATHS: Record<WorkspaceView, string> = {
   'gst-invoice-maker-without-login': '/gst-invoice-maker-without-login',
   'free-invoice-generator-for-small-business': '/free-invoice-generator-for-small-business',
   'online-gst-billing-tool': '/online-gst-billing-tool',
+  'what-is-gst-india-registration-returns': '/what-is-gst-india-registration-returns',
+  'major-gst-court-cases-orders-india': '/major-gst-court-cases-orders-india',
+  'difference-normal-gst-rule-14a-compensation-gst': '/difference-normal-gst-rule-14a-compensation-gst',
+  'what-is-eway-bill-who-should-generate': '/what-is-eway-bill-who-should-generate',
+  'gst-return-types-gstr1-gstr1a-gstr2a-gstr2b-gstr3b': '/gst-return-types-gstr1-gstr1a-gstr2a-gstr2b-gstr3b',
+  'common-gst-return-filing-mistakes': '/common-gst-return-filing-mistakes',
+  'what-is-cgst-sgst-igst-india': '/what-is-cgst-sgst-igst-india',
+  'how-gst-tax-is-distributed-state-central': '/how-gst-tax-is-distributed-state-central',
 };
 
 function resolveViewFromPath(pathname: string): WorkspaceView {
@@ -97,11 +110,15 @@ export default function App() {
 
   useEffect(() => {
     const seoPage = getSeoPageBySlug(activeView);
+    const knowledgePage = getGstKnowledgePageBySlug(activeView);
     const defaultDesc =
       'Create free GST tax invoices, normal bills, and quotations online in India. Auto-calculate CGST, SGST, IGST & HSN summary with instant A4 PDF download.';
 
     const baseTitles: Record<
-      Exclude<WorkspaceView, (typeof SEO_PAGES)[number]['slug']>,
+      Exclude<
+        WorkspaceView,
+        (typeof SEO_PAGES)[number]['slug'] | (typeof GST_KNOWLEDGE_PAGES)[number]['slug']
+      >,
       { title: string; description: string }
     > = {
       editor: {
@@ -142,7 +159,9 @@ export default function App() {
 
     const meta = seoPage
       ? { title: seoPage.metaTitle, description: seoPage.metaDescription }
-      : baseTitles[activeView as keyof typeof baseTitles];
+      : knowledgePage
+        ? { title: knowledgePage.metaTitle, description: knowledgePage.metaDescription }
+        : baseTitles[activeView as keyof typeof baseTitles];
 
     document.title = meta.title;
 
@@ -438,9 +457,45 @@ export default function App() {
         );
       })()}
 
-      {/* Footer with SEO Tool Pages, Policy, Legal & Sponsor Links */}
+      {(() => {
+        const activeKnowledgePage = getGstKnowledgePageBySlug(activeView);
+        if (!activeKnowledgePage) return null;
+        return (
+          <main className="flex-1">
+            <GstKnowledgePageView
+              page={activeKnowledgePage}
+              onSelectGuide={(slug) => navigateTo(slug)}
+              onOpenGenerator={() => navigateTo('editor')}
+              onOpenCalculator={() => navigateTo('calculator')}
+            />
+          </main>
+        );
+      })()}
+
+      {/* Footer with GST Guides, SEO Tool Pages, Policy & Legal Links */}
       <footer className="no-print border-t border-slate-800 bg-slate-900 text-slate-300 mt-8">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-4">
+          <div className="pb-4 border-b border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <span className="font-semibold text-white">GST Knowledge Guides:</span>
+            {GST_KNOWLEDGE_PAGES.map((g) => (
+              <a
+                key={g.slug}
+                href={g.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo(g.slug);
+                }}
+                className={`hover:underline underline-offset-4 ${
+                  activeView === g.slug
+                    ? 'font-semibold text-sky-300 underline'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {g.navLabel}
+              </a>
+            ))}
+          </div>
+
           <div className="pb-4 border-b border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
             <span className="font-semibold text-white">Popular GST Billing Pages:</span>
             {SEO_PAGES.map((p) => (
