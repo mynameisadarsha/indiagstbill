@@ -428,6 +428,8 @@ export default function App() {
           <GstNewsView
             onOpenCalculator={() => navigateTo('calculator')}
             onOpenGenerator={() => navigateTo('editor')}
+            onOpenKnowledgePage={(slug) => navigateTo(slug)}
+            onOpenSeoPage={(slug) => navigateTo(slug)}
           />
         </main>
       )}

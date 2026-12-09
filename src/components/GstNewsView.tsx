@@ -1,10 +1,14 @@
-import { ArrowUpRight, Calendar, Newspaper } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Calendar, FileText, Newspaper } from 'lucide-react';
 import { useState } from 'react';
+import { GST_KNOWLEDGE_PAGES, GstKnowledgeSlug } from '../data/gstKnowledgePages';
+import { SEO_PAGES, SeoPageSlug } from '../data/seoPages';
 import { AdSlot } from './AdSlot';
 
 interface GstNewsViewProps {
   onOpenCalculator: () => void;
   onOpenGenerator: () => void;
+  onOpenKnowledgePage: (slug: GstKnowledgeSlug) => void;
+  onOpenSeoPage: (slug: SeoPageSlug) => void;
 }
 
 type NewsCategory = 'all' | 'council' | 'einvoice' | 'portal';
@@ -181,6 +185,8 @@ const GST_NEWS_ITEMS: GstNewsArticle[] = [
 export function GstNewsView({
   onOpenCalculator,
   onOpenGenerator,
+  onOpenKnowledgePage,
+  onOpenSeoPage,
 }: GstNewsViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<NewsCategory>('all');
 
@@ -309,6 +315,102 @@ export function GstNewsView({
           </article>
         ))}
       </div>
+
+      {/* GST Knowledge Guides Section */}
+      <section className="bg-teal-50/60 border border-teal-200 rounded-lg p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-teal-200/80">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-teal-800 uppercase tracking-wider">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>GST Knowledge Guides</span>
+            </div>
+            <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              Complete Indian GST Guides, Court Cases, Returns &amp; E-Way Bill Rules
+            </h2>
+          </div>
+          <span className="text-xs font-medium text-teal-800">
+            {GST_KNOWLEDGE_PAGES.length} Detailed Guides
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {GST_KNOWLEDGE_PAGES.map((guide) => (
+            <a
+              key={guide.slug}
+              href={guide.path}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenKnowledgePage(guide.slug);
+              }}
+              className="group bg-white border border-teal-200/90 hover:border-teal-500 rounded-lg p-4 flex flex-col justify-between gap-2.5 transition-colors"
+            >
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-semibold text-teal-800">
+                  {guide.shortLabel} · {guide.readTime}
+                </div>
+                <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 group-hover:text-teal-800 leading-snug">
+                  {guide.navLabel}
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                  {guide.subtitle}
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 group-hover:underline underline-offset-4 pt-1">
+                <span>Read Full Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Popular GST Billing Pages Section */}
+      <section className="bg-amber-50/60 border border-amber-200 rounded-lg p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-amber-200/80">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-amber-800 uppercase tracking-wider">
+              <FileText className="w-3.5 h-3.5" />
+              <span>Popular GST Billing Pages</span>
+            </div>
+            <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              Free Online GST Invoice, Bill Maker &amp; PDF Generator Tools
+            </h2>
+          </div>
+          <span className="text-xs font-medium text-amber-800">
+            {SEO_PAGES.length} Free Billing Pages
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {SEO_PAGES.map((page) => (
+            <a
+              key={page.slug}
+              href={page.path}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenSeoPage(page.slug);
+              }}
+              className="group bg-white border border-amber-200/90 hover:border-amber-500 rounded-lg p-4 flex flex-col justify-between gap-2.5 transition-colors"
+            >
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-semibold text-amber-800">
+                  {page.kicker}
+                </div>
+                <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 group-hover:text-amber-800 leading-snug">
+                  {page.navLabel}
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                  {page.subtitle}
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 group-hover:underline underline-offset-4 pt-1">
+                <span>Open Billing Page</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <AdSlot placementId="inline-banner" />
     </div>
