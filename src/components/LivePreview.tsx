@@ -35,6 +35,8 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
     doc.seller.accountNumber ||
     doc.seller.ifscCode ||
     doc.seller.upiId;
+  const showSignatoryBlock =
+    doc.showAuthorizedSignature ?? Boolean(doc.seller.signatureDataUrl || doc.seller.sealDataUrl);
 
   return (
     <div className="flex flex-col gap-3">
@@ -567,11 +569,11 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
               </div>
             )}
 
-            {/* Notes, Terms & Signature */}
-            {(doc.notes.trim() || doc.terms.trim() || doc.seller.signatureDataUrl) && (
+            {/* Notes, Terms & Signature / Seal */}
+            {(doc.notes.trim() || doc.terms.trim() || showSignatoryBlock) && (
               <div className="pt-3 border-t border-slate-200 grid grid-cols-12 gap-6 text-[10.5px]">
                 <div
-                  className={`${doc.seller.signatureDataUrl ? 'col-span-7' : 'col-span-12'} space-y-2.5`}
+                  className={`${showSignatoryBlock ? 'col-span-7' : 'col-span-12'} space-y-2.5`}
                 >
                   {doc.notes.trim() && (
                     <div>
@@ -591,13 +593,30 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
                   )}
                 </div>
 
-                {doc.seller.signatureDataUrl && (
+                {showSignatoryBlock && (
                   <div className="col-span-5 flex flex-col items-end justify-end text-right">
-                    <img
-                      src={doc.seller.signatureDataUrl}
-                      alt="Signature"
-                      className="h-10 object-contain"
-                    />
+                    <div className="text-[10px] font-semibold text-slate-700">
+                      For {doc.seller.name || 'Your Business'}
+                    </div>
+                    <div className="min-h-[48px] flex items-end justify-end gap-3 my-1.5">
+                      {doc.seller.sealDataUrl && (
+                        <img
+                          src={doc.seller.sealDataUrl}
+                          alt="Company seal"
+                          className="h-12 w-12 object-contain"
+                        />
+                      )}
+                      {doc.seller.signatureDataUrl && (
+                        <img
+                          src={doc.seller.signatureDataUrl}
+                          alt="Authorized signature"
+                          className="h-11 max-w-[130px] object-contain"
+                        />
+                      )}
+                    </div>
+                    <div className="w-44 border-t border-slate-400 pt-1 text-[10px] font-semibold text-slate-800">
+                      {doc.seller.signatoryName.trim() || 'Authorized Signatory'}
+                    </div>
                   </div>
                 )}
               </div>

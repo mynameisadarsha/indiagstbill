@@ -32,6 +32,7 @@ export interface BusinessProfile {
   website: string;
   logoDataUrl: string;
   signatureDataUrl: string;
+  sealDataUrl: string;
   signatoryName: string;
   bankName: string;
   accountNumber: string;
@@ -77,6 +78,7 @@ export interface BillingDocument {
   paymentMethod: string;
   notes: string;
   terms: string;
+  showAuthorizedSignature: boolean;
   createdAt: string;
   updatedAt: string;
 }

@@ -151,7 +151,7 @@ export function DocumentEditor({
 
   const handleImageUpload = (
     e: ChangeEvent<HTMLInputElement>,
-    field: 'logoDataUrl' | 'signatureDataUrl'
+    field: 'logoDataUrl' | 'signatureDataUrl' | 'sealDataUrl'
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -162,7 +162,16 @@ export function DocumentEditor({
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        updateSeller({ [field]: reader.result });
+        const isSignatoryAsset = field === 'signatureDataUrl' || field === 'sealDataUrl';
+        onChange({
+          ...doc,
+          showAuthorizedSignature: isSignatoryAsset ? true : doc.showAuthorizedSignature,
+          seller: {
+            ...doc.seller,
+            [field]: reader.result,
+          },
+          updatedAt: new Date().toISOString(),
+        });
       }
     };
     reader.readAsDataURL(file);
@@ -1013,36 +1022,111 @@ export function DocumentEditor({
           </div>
         </div>
 
-        {/* Signature */}
-        <div className="flex items-center gap-3 pt-1">
-          {doc.seller.signatureDataUrl ? (
-            <div className="relative h-10 px-2 border border-slate-200 rounded bg-white flex items-center">
-              <img
-                src={doc.seller.signatureDataUrl}
-                alt="Signature"
-                className="h-8 object-contain"
-              />
-              <button
-                type="button"
-                onClick={() => updateSeller({ signatureDataUrl: '' })}
-                aria-label="Remove signature"
-                className="ml-2 text-slate-500 hover:text-red-600 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
+        {/* Authorized Signature & Seal (Optional) */}
+        <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div>
+              <h3 className="text-xs font-bold text-slate-900">
+                Authorized Signature &amp; Seal (Optional)
+              </h3>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                {doc.showAuthorizedSignature
+                  ? 'Shown at the bottom-right of your bill and PDF. Leave images blank to print and sign/stamp manually.'
+                  : 'Optional — currently hidden from the bill & PDF. Enable to include an Authorized Signatory and seal block.'}
+              </p>
             </div>
-          ) : (
-            <label className="inline-flex items-center gap-2 h-[38px] px-3 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-dashed border-indigo-300 rounded-md cursor-pointer transition-colors">
-              <Upload className="w-3.5 h-3.5" />
-              <span>Upload Signature Image</span>
+            <label className="inline-flex items-center gap-2 px-3 py-1.5 border border-slate-300 rounded-md bg-slate-50 hover:bg-slate-100 cursor-pointer select-none transition-colors">
               <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={(e) => handleImageUpload(e, 'signatureDataUrl')}
-                className="hidden"
+                type="checkbox"
+                checked={Boolean(doc.showAuthorizedSignature)}
+                onChange={(e) => updateField('showAuthorizedSignature', e.target.checked)}
+                className="w-4 h-4 accent-blue-600 rounded"
               />
+              <span className="text-xs font-semibold text-slate-800 whitespace-nowrap">
+                Include on Bill &amp; PDF
+              </span>
             </label>
-          )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label className={LABEL_CLS} htmlFor="signatoryName">
+                Signatory Label / Name (Optional)
+              </label>
+              <input
+                id="signatoryName"
+                type="text"
+                value={doc.seller.signatoryName}
+                onChange={(e) => updateSeller({ signatoryName: e.target.value })}
+                className={INPUT_CLS}
+                placeholder="Authorized Signatory"
+              />
+            </div>
+
+            <div>
+              <span className={LABEL_CLS}>Authorized Signature (Optional)</span>
+              {doc.seller.signatureDataUrl ? (
+                <div className="relative h-[38px] px-2.5 border border-slate-300 rounded-md bg-white flex items-center justify-between">
+                  <img
+                    src={doc.seller.signatureDataUrl}
+                    alt="Authorized signature"
+                    className="h-7 max-w-[140px] object-contain"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => updateSeller({ signatureDataUrl: '' })}
+                    aria-label="Remove signature"
+                    className="p-1 text-slate-500 hover:text-rose-600 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <label className="flex items-center justify-center gap-2 h-[38px] px-3 text-xs font-semibold text-indigo-700 bg-indigo-50/40 hover:bg-indigo-50 border border-dashed border-indigo-300 rounded-md cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Upload Signature</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) => handleImageUpload(e, 'signatureDataUrl')}
+                    className="hidden"
+                  />
+                </label>
+              )}
+            </div>
+
+            <div>
+              <span className={LABEL_CLS}>Company Seal / Stamp (Optional)</span>
+              {doc.seller.sealDataUrl ? (
+                <div className="relative h-[38px] px-2.5 border border-slate-300 rounded-md bg-white flex items-center justify-between">
+                  <img
+                    src={doc.seller.sealDataUrl}
+                    alt="Company seal"
+                    className="h-7 max-w-[140px] object-contain"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => updateSeller({ sealDataUrl: '' })}
+                    aria-label="Remove company seal"
+                    className="p-1 text-slate-500 hover:text-rose-600 cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <label className="flex items-center justify-center gap-2 h-[38px] px-3 text-xs font-semibold text-teal-700 bg-teal-50/40 hover:bg-teal-50 border border-dashed border-teal-300 rounded-md cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Upload Seal / Stamp</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) => handleImageUpload(e, 'sealDataUrl')}
+                    className="hidden"
+                  />
+                </label>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 

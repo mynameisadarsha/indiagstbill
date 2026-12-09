@@ -21,6 +21,13 @@ export function loadSavedDocuments(): BillingDocument[] {
   return safeParse<BillingDocument[]>(localStorage.getItem(KEYS.DOCUMENTS), []).map((doc) => ({
     ...doc,
     currency: 'INR',
+    seller: {
+      ...EMPTY_BUSINESS,
+      ...(doc.seller || {}),
+    },
+    showAuthorizedSignature:
+      doc.showAuthorizedSignature ??
+      Boolean(doc.seller?.signatureDataUrl || doc.seller?.sealDataUrl),
   }));
 }
 
@@ -73,12 +80,14 @@ export function deleteClientFromDirectory(id: string): ClientDetails[] {
 export function loadActiveDraft(): BillingDocument | null {
   const draft = safeParse<BillingDocument | null>(localStorage.getItem(KEYS.ACTIVE_DOC), null);
   if (!draft) return null;
-  const cleanedSeller = {
-    ...draft.seller,
+  const cleanedSeller: BusinessProfile = {
+    ...EMPTY_BUSINESS,
+    ...(draft.seller || {}),
     bankName: draft.seller?.bankName === 'HDFC Bank, Andheri East' ? '' : draft.seller?.bankName || '',
     accountNumber: draft.seller?.accountNumber === '50200048192044' ? '' : draft.seller?.accountNumber || '',
     ifscCode: draft.seller?.ifscCode === 'HDFC0000142' ? '' : draft.seller?.ifscCode || '',
     upiId: draft.seller?.upiId === 'vanguardtech@hdfcbank' ? '' : draft.seller?.upiId || '',
+    sealDataUrl: draft.seller?.sealDataUrl || '',
     signatoryName:
       draft.seller?.signatoryName === 'Rohan Deshmukh' ||
       draft.seller?.signatoryName === 'Meera Kapoor'
@@ -103,6 +112,9 @@ export function loadActiveDraft(): BillingDocument | null {
     seller: cleanedSeller,
     notes: cleanedNotes,
     terms: cleanedTerms,
+    showAuthorizedSignature:
+      draft.showAuthorizedSignature ??
+      Boolean(cleanedSeller.signatureDataUrl || cleanedSeller.sealDataUrl),
   };
 }
 

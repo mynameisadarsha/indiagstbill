@@ -100,6 +100,7 @@ export const EMPTY_BUSINESS: BusinessProfile = {
   website: '',
   logoDataUrl: '',
   signatureDataUrl: '',
+  sealDataUrl: '',
   signatoryName: '',
   bankName: '',
   accountNumber: '',
@@ -167,6 +168,7 @@ export function createBlankDocument(type: DocumentType, seller?: BusinessProfile
       type === 'quotation'
         ? '1. Quotation is valid until the date specified above.\n2. 50% advance upon confirmation; balance on delivery.\n3. Taxes as applicable at the time of invoicing.'
         : '1. Goods once sold will not be taken back.\n2. Payment is due within the specified due date.',
+    showAuthorizedSignature: false,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
@@ -187,6 +189,7 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
     website: 'www.vanguardtech.in',
     logoDataUrl: '',
     signatureDataUrl: '',
+    sealDataUrl: '',
     signatoryName: '',
     bankName: '',
     accountNumber: '',
@@ -269,6 +272,7 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
       notes: '',
       terms:
         '1. Payment due within 14 days from invoice date.\n2. Interest @18% p.a. will be charged on overdue bills.',
+      showAuthorizedSignature: false,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -355,6 +359,7 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
       paymentMethod: '',
       notes: 'Balance payable upon delivery inspection.',
       terms: '1. Custom-made furniture is non-refundable.\n2. Delivery slot confirmed 24 hours prior.',
+      showAuthorizedSignature: false,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -434,6 +439,7 @@ export function createSampleDocument(type: DocumentType): BillingDocument {
     notes: 'Estimated completion timeline: 5 working days from purchase order confirmation.',
     terms:
       '1. Quotation valid for 21 days from issue date.\n2. 50% advance with PO, 40% on material delivery, 10% after commissioning.\n3. 2-year onsite support included.',
+    showAuthorizedSignature: false,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };

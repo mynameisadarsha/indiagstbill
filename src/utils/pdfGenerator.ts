@@ -43,6 +43,32 @@ function detectImageFormat(dataUrl: string): 'PNG' | 'JPEG' | 'WEBP' {
   return 'JPEG';
 }
 
+function addContainedImage(
+  pdf: jsPDF,
+  dataUrl: string,
+  boxRightX: number,
+  boxBottomY: number,
+  maxW: number,
+  maxH: number
+): number {
+  let drawW = maxW;
+  let drawH = maxH;
+  try {
+    const props = pdf.getImageProperties(dataUrl);
+    if (props.width > 0 && props.height > 0) {
+      const ratio = Math.min(maxW / props.width, maxH / props.height);
+      drawW = props.width * ratio;
+      drawH = props.height * ratio;
+    }
+  } catch {
+    // Fallback to max bounding box
+  }
+  const x = boxRightX - drawW;
+  const y = boxBottomY - drawH;
+  pdf.addImage(dataUrl, detectImageFormat(dataUrl), x, y, drawW, drawH, undefined, 'FAST');
+  return drawW;
+}
+
 export function generateDocumentPdf(billingDoc: BillingDocument): string {
   const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const totals = calculateDocumentTotals(billingDoc);
@@ -576,17 +602,15 @@ export function generateDocumentPdf(billingDoc: BillingDocument): string {
     y = ((pdf as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? y + 20) + 6;
   }
 
-  // --- NOTES, TERMS & SIGNATURE ---
-  if (
-    billingDoc.notes.trim() ||
-    billingDoc.terms.trim() ||
-    billingDoc.seller.signatureDataUrl
-  ) {
-    ensureSpace(34);
-    const hasSigImage = Boolean(billingDoc.seller.signatureDataUrl);
-    const footerLeftW = hasSigImage ? contentWidth * 0.62 : contentWidth;
-    const sigX = margin + contentWidth * 0.62 + 10;
-    const sigW = contentWidth - contentWidth * 0.62 - 10;
+  // --- NOTES, TERMS & SIGNATURE / SEAL ---
+  const showSignatoryBlock =
+    billingDoc.showAuthorizedSignature ??
+    Boolean(billingDoc.seller.signatureDataUrl || billingDoc.seller.sealDataUrl);
+
+  if (billingDoc.notes.trim() || billingDoc.terms.trim() || showSignatoryBlock) {
+    ensureSpace(42);
+    const footerLeftW = showSignatoryBlock ? contentWidth * 0.58 : contentWidth;
+    const sigRightX = pageWidth - margin;
     let footerLeftY = y;
 
     if (billingDoc.notes.trim()) {
@@ -617,21 +641,63 @@ export function generateDocumentPdf(billingDoc: BillingDocument): string {
       footerLeftY += tLines.length * 3.6;
     }
 
-    if (billingDoc.seller.signatureDataUrl) {
-      try {
-        pdf.addImage(
-          billingDoc.seller.signatureDataUrl,
-          detectImageFormat(billingDoc.seller.signatureDataUrl),
-          sigX + sigW - 32,
-          y,
-          32,
-          12,
-          undefined,
-          'FAST'
-        );
-      } catch {
-        // Ignore invalid signature image
+    if (showSignatoryBlock) {
+      const sigStartY = y;
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8.2);
+      pdf.setTextColor(51, 65, 85);
+      pdf.text(`For ${billingDoc.seller.name || 'Your Business'}`, sigRightX, sigStartY + 2, {
+        align: 'right',
+      });
+
+      const imageBottomY = sigStartY + 18;
+      let nextRightX = sigRightX;
+
+      if (billingDoc.seller.signatureDataUrl) {
+        try {
+          const usedW = addContainedImage(
+            pdf,
+            billingDoc.seller.signatureDataUrl,
+            nextRightX,
+            imageBottomY,
+            34,
+            13
+          );
+          nextRightX -= usedW + 3;
+        } catch {
+          // Ignore invalid signature image
+        }
       }
+
+      if (billingDoc.seller.sealDataUrl) {
+        try {
+          addContainedImage(
+            pdf,
+            billingDoc.seller.sealDataUrl,
+            nextRightX,
+            imageBottomY,
+            15,
+            14
+          );
+        } catch {
+          // Ignore invalid seal image
+        }
+      }
+
+      const lineY = imageBottomY + 2;
+      pdf.setDrawColor(148, 163, 184);
+      pdf.setLineWidth(0.3);
+      pdf.line(sigRightX - 48, lineY, sigRightX, lineY);
+
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8.2);
+      pdf.setTextColor(15, 23, 42);
+      pdf.text(
+        billingDoc.seller.signatoryName.trim() || 'Authorized Signatory',
+        sigRightX,
+        lineY + 4,
+        { align: 'right' }
+      );
     }
   }
 
