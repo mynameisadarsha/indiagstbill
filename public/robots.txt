@@ -4,5 +4,4 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://indiagstbill.com/sitemap.xml
-
+Sitemap: https://www.indiagstbill.com/sitemap.xml
