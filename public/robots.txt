@@ -4,5 +4,5 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://www.buzyindia.com/sitemap.xml
+Sitemap: https://indiagstbill.com/sitemap.xml
 
