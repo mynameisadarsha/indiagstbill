@@ -69,13 +69,12 @@ export function DocumentEditor({
   const updateSeller = (patch: Partial<BillingDocument['seller']>) => {
     const nextSeller = { ...doc.seller, ...patch };
     if (patch.gstin !== undefined) {
-      const detected = extractStateCodeFromGstin(patch.gstin);
+      const cleanedGstin = patch.gstin.trim().toUpperCase();
+      const detected = extractStateCodeFromGstin(cleanedGstin);
       if (detected) {
         nextSeller.stateCode = detected;
       }
-      if (!nextSeller.pan && patch.gstin.trim().length >= 12) {
-        nextSeller.pan = patch.gstin.trim().toUpperCase().slice(2, 12);
-      }
+      nextSeller.pan = cleanedGstin.length >= 12 ? cleanedGstin.slice(2, 12) : '';
     }
     onChange({ ...doc, seller: nextSeller, updatedAt: new Date().toISOString() });
   };

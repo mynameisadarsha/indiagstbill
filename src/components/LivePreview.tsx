@@ -165,16 +165,22 @@ export function LivePreview({ doc, onChangeTemplate, onDownloadPdf }: LivePrevie
                       .filter(Boolean)
                       .join(' · ')}
                   </p>
-                  {(totals.isGstActive && doc.seller.gstin) || doc.seller.pan ? (
-                    <p className="text-[11px] font-semibold text-slate-800 mt-1 font-mono-num">
-                      {[
-                        totals.isGstActive && doc.seller.gstin ? `GSTIN: ${doc.seller.gstin}` : '',
-                        doc.seller.pan ? `PAN: ${doc.seller.pan}` : '',
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </p>
-                  ) : null}
+                  {(() => {
+                    const showGstin = totals.isGstActive && Boolean(doc.seller.gstin.trim());
+                    const cleanedGstin = doc.seller.gstin.trim().toUpperCase();
+                    const derivedPan =
+                      doc.type === 'gst' && cleanedGstin.length >= 12
+                        ? cleanedGstin.slice(2, 12)
+                        : '';
+                    if (!showGstin && !derivedPan) return null;
+                    return (
+                      <p className="text-[11px] font-semibold text-slate-800 mt-1 font-mono-num">
+                        {[showGstin ? `GSTIN: ${doc.seller.gstin}` : '', derivedPan ? `PAN: ${derivedPan}` : '']
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </p>
+                    );
+                  })()}
                 </div>
               </div>
 

@@ -208,9 +208,14 @@ export function generateDocumentPdf(billingDoc: BillingDocument): string {
       sellerY += 4.2;
     }
 
+    const cleanedGstin = billingDoc.seller.gstin.trim().toUpperCase();
+    const derivedPan =
+      billingDoc.type === 'gst' && cleanedGstin.length >= 12
+        ? cleanedGstin.slice(2, 12)
+        : '';
     const taxIds = [
-      totals.isGstActive && billingDoc.seller.gstin ? `GSTIN: ${billingDoc.seller.gstin}` : '',
-      billingDoc.seller.pan ? `PAN: ${billingDoc.seller.pan}` : '',
+      totals.isGstActive && cleanedGstin ? `GSTIN: ${cleanedGstin}` : '',
+      derivedPan ? `PAN: ${derivedPan}` : '',
     ]
       .filter(Boolean)
       .join('  |  ');
