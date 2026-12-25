@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AdSlot } from './components/AdSlot';
 import { DocumentEditor } from './components/DocumentEditor';
 import { DownloadSuccessModal } from './components/DownloadSuccessModal';
+import { GstAmendmentNewsPage } from './components/GstAmendmentNewsPage';
 import { GstCalculatorView } from './components/GstCalculatorView';
 import { GstGuideSection } from './components/GstGuideSection';
 import { GstKnowledgePageView } from './components/GstKnowledgePageView';
@@ -44,6 +45,7 @@ const VIEW_PATHS: Record<WorkspaceView, string> = {
   saved: '/saved-bills',
   calculator: '/gst-calculator',
   news: '/gst-news',
+  'gst-amendment-bills-2026-parliament-approval': '/gst-amendment-bills-2026-parliament-approval',
   about: '/about',
   privacy: '/privacy-policy',
   terms: '/terms',
@@ -140,6 +142,11 @@ export default function App() {
         title: 'Latest GST News & CBIC Updates India | India GST Bill',
         description:
           'Read latest Indian GST news, GST Council decisions, CBIC notifications, IMS reconciliation updates, and e-invoicing rules.',
+      },
+      'gst-amendment-bills-2026-parliament-approval': {
+        title: 'Parliament GST Amendment Bills 2026: Old vs New Rules | India GST Bill',
+        description:
+          'Detailed comparison of the CGST, IGST & UTGST (Amendment) Bills 2026 passed by Lok Sabha on Dec 24, 2026: Section 69 arrest removal, ₹5 Cr prosecution threshold, ₹10,000 SCN relief & ITC changes.',
       },
       about: {
         title: 'About BuzyIndia — India GST Bill',
@@ -432,6 +439,18 @@ export default function App() {
             onOpenGenerator={() => navigateTo('editor')}
             onOpenKnowledgePage={(slug) => navigateTo(slug)}
             onOpenSeoPage={(slug) => navigateTo(slug)}
+            onOpenAmendmentNews={() => navigateTo('gst-amendment-bills-2026-parliament-approval')}
+          />
+        </main>
+      )}
+
+      {activeView === 'gst-amendment-bills-2026-parliament-approval' && (
+        <main className="flex-1">
+          <GstAmendmentNewsPage
+            onBackToNews={() => navigateTo('news')}
+            onOpenGenerator={() => navigateTo('editor')}
+            onOpenCalculator={() => navigateTo('calculator')}
+            onOpenItcGuide={() => navigateTo('what-is-itc-input-tax-credit-rules-india')}
           />
         </main>
       )}

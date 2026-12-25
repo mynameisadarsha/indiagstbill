@@ -7,6 +7,7 @@ export type WorkspaceView =
   | 'saved'
   | 'calculator'
   | 'news'
+  | 'gst-amendment-bills-2026-parliament-approval'
   | 'about'
   | 'privacy'
   | 'terms'
@@ -62,6 +63,7 @@ export function TopNav({ activeView, onNavigate, savedCount }: TopNavProps) {
             const Icon = item.icon;
             const isActive =
               activeView === item.id ||
+              (item.id === 'news' && activeView === 'gst-amendment-bills-2026-parliament-approval') ||
               (item.id === 'what-is-gst-india-registration-returns' && isKnowledgePage) ||
               (item.id === 'about' && (activeView === 'privacy' || activeView === 'terms'));
             return (
